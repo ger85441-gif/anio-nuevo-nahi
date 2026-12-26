@@ -137,7 +137,7 @@
           if (window.SFX) window.SFX.playTap();
           jiggleImpulse();
           if (opt.finish) {
-            setTimeout(() => ctx.unlockAndGo(10), 260);
+            setTimeout(() => ctx.unlockAndGo(11), 260);
           } else {
             renderStep(opt.next);
           }
@@ -374,5 +374,5 @@
   }
 
   window.SCENES = window.SCENES || {};
-  window.SCENES[9] = createDumplingScene;
+  window.SCENES[10] = createDumplingScene;
 })();
