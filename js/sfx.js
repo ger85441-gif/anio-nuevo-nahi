@@ -271,6 +271,27 @@
       });
     },
 
+    playDiceRoll() {
+      [0, 0.07, 0.14, 0.22, 0.31].forEach((d, i) => {
+        playFilteredNoise(1900, 1.8, 0.04, 0.11 - i * 0.01, d);
+        playTone(210 + i * 25, 110, 0.045, 'sine', 0.07, d);
+      });
+    },
+
+    playTokenStep() {
+      playTone(540, 320, 0.045, 'triangle', 0.075);
+    },
+
+    playCashRegister() {
+      playTone(1318.5, 1318.5, 0.14, 'sine', 0.09, 0);
+      playTone(1975.5, 1975.5, 0.34, 'triangle', 0.09, 0.09);
+    },
+
+    playJailSiren() {
+      playTone(680, 520, 0.12, 'triangle', 0.08, 0);
+      playTone(680, 480, 0.16, 'triangle', 0.08, 0.14);
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
