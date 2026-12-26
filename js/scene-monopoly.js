@@ -1,22 +1,27 @@
 (function () {
   'use strict';
 
+  // Classic 5x5 perimeter (16 tiles clockwise from bottom-right GO)
   const TILES = [
-    { id: 0,  type: 'go',       col: 4, row: 4, name: 'SALIDA',       icon: '←',   price: 0 },
-    { id: 1,  type: 'prop',     col: 3, row: 4, name: 'Mis Mates',    color: '#5cc3f2', price: 120 },
-    { id: 2,  type: 'prop',     col: 2, row: 4, name: 'Mi Tiempo',    color: '#e45ba4', price: 160 },
-    { id: 3,  type: 'jail',     col: 1, row: 4, name: 'CÁRCEL',       sub: 'De visita' },
-    { id: 4,  type: 'prop',     col: 1, row: 3, name: 'Mis Abrazos',  color: '#f39237', price: 200 },
-    { id: 5,  type: 'chance',   col: 1, row: 2, name: 'SUERTE',       icon: '❓' },
-    { id: 6,  type: 'parking',  col: 1, row: 1, name: 'PARADA LIBRE', icon: '🚗' },
-    { id: 7,  type: 'prop',     col: 2, row: 1, name: 'Mis Días',     color: '#e03c31', price: 240 },
-    { id: 8,  type: 'prop',     col: 3, row: 1, name: 'Mi 2027',      color: '#f2c94c', price: 300 },
-    { id: 9,  type: 'gotojail', col: 4, row: 1, name: '¡A LA CÁRCEL!',icon: '🚔' },
-    { id: 10, type: 'chest',    col: 4, row: 2, name: 'ARCA',         icon: '💝' },
-    { id: 11, type: 'prop',     col: 4, row: 3, name: 'Mi Corazón',   color: '#1a4ba3', price: 400, isHeart: true }
+    { id: 0,  type: 'go',       col: 5, row: 5, name: 'SALIDA',          icon: '←',   price: 0 },
+    { id: 1,  type: 'prop',     col: 4, row: 5, name: 'Mis Mates',       color: '#5cc3f2', price: 120 },
+    { id: 2,  type: 'chest',    col: 3, row: 5, name: 'ARCA',            icon: '💝' },
+    { id: 3,  type: 'prop',     col: 2, row: 5, name: 'Mi Tiempo',       color: '#e45ba4', price: 160 },
+    { id: 4,  type: 'jail',     col: 1, row: 5, name: 'CÁRCEL',          sub: 'De visita' },
+    { id: 5,  type: 'prop',     col: 1, row: 4, name: 'Mis Abrazos',     color: '#f39237', price: 200 },
+    { id: 6,  type: 'prop',     col: 1, row: 3, name: 'Mis Besos',       color: '#f39237', price: 220 },
+    { id: 7,  type: 'chance',   col: 1, row: 2, name: 'SUERTE',          icon: '❓' },
+    { id: 8,  type: 'parking',  col: 1, row: 1, name: 'PARADA LIBRE',    icon: '🚗' },
+    { id: 9,  type: 'prop',     col: 2, row: 1, name: 'Mis Días',        color: '#e03c31', price: 240 },
+    { id: 10, type: 'chest',    col: 3, row: 1, name: 'ARCA',            icon: '💝' },
+    { id: 11, type: 'prop',     col: 4, row: 1, name: 'Mi 2027',         color: '#f2c94c', price: 300 },
+    { id: 12, type: 'gotojail', col: 5, row: 1, name: '¡A LA CÁRCEL!',   icon: '🚔' },
+    { id: 13, type: 'prop',     col: 5, row: 2, name: 'Mis Planes',      color: '#22c55e', price: 320 },
+    { id: 14, type: 'chance',   col: 5, row: 3, name: 'SUERTE',          icon: '❓' },
+    { id: 15, type: 'prop',     col: 5, row: 4, name: 'Corazón de Gero', color: '#1a4ba3', price: 400, isHeart: true }
   ];
 
-  const PROP_IDS = [1, 2, 4, 7, 8, 11];
+  const PROP_IDS = [1, 3, 5, 6, 9, 11, 13, 15];
 
   function formatMoney(n) {
     return '$' + Math.max(0, Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -70,10 +75,13 @@
           </div>
         </div>
 
-        <!-- Status line -->
-        <p class="mono-status" id="mono-status">¡Tu turno, Nahi! Tirá los dados 🎲</p>
+        <!-- Big, unmistakable Turn Banner -->
+        <div class="mono-turn-banner is-nahi" id="mono-turn-banner" aria-live="polite">
+          <div class="mono-turn-title" id="mono-turn-title">👑 TURNO DE NAHI</div>
+          <div class="mono-turn-sub" id="mono-turn-sub">Tocá el botón para tirar los dados 🎲</div>
+        </div>
 
-        <!-- Classic 4x4 Perimeter Monopoly Board -->
+        <!-- Classic 5x5 Perimeter Monopoly Board -->
         <div class="mono-board" id="mono-board" role="region" aria-label="Tablero de Monopoly">
           <div class="mono-center">
             <div class="mono-logo-wrap">
@@ -81,8 +89,8 @@
               <div class="mono-sublogo">Edición Nahi &amp; Gero</div>
             </div>
             <div class="mono-dice-row" id="mono-dice-row">
-              <div class="mono-die" id="mono-die-1">${dieSVG(1)}</div>
-              <div class="mono-die" id="mono-die-2">${dieSVG(1)}</div>
+              <div class="mono-die" id="mono-die-1">${dieSVG(2)}</div>
+              <div class="mono-die" id="mono-die-2">${dieSVG(5)}</div>
             </div>
             <div class="mono-chance-mini" aria-hidden="true">SUERTE <span>❓</span></div>
           </div>
@@ -96,7 +104,9 @@
     `;
 
     const boardEl = el.querySelector('#mono-board');
-    const statusEl = el.querySelector('#mono-status');
+    const turnBannerEl = el.querySelector('#mono-turn-banner');
+    const turnTitleEl = el.querySelector('#mono-turn-title');
+    const turnSubEl = el.querySelector('#mono-turn-sub');
     const moneyNahiEl = el.querySelector('#mono-money-nahi');
     const moneyGeroEl = el.querySelector('#mono-money-gero');
     const hudGeroEl = el.querySelector('#mono-hud-gero');
@@ -165,13 +175,19 @@
     let mounted = false;
     let timers = [];
     let isBusy = false;
-    let step = 0; // 0=Nahi turn1, 1=Nahi turn2 (Chance), 2=Nahi turn3 (Jail), 3=Gero final (Bankruptcy), 4=done
+    // 5 explicit, button-driven turns so nothing rushes past Nahi:
+    // 0: Nahi (2+1=3 -> Mi Tiempo)
+    // 1: Gero (5+3=8 -> Parada Libre)
+    // 2: Nahi (3+1=4 -> Suerte, all 8 props + hotels)
+    // 3: Nahi (3+2=5 -> ¡A la cárcel! -> Jail + Kiss ticket)
+    // 4: Gero (4+3=7 -> Corazón de Gero -> Bankruptcy!)
+    let step = 0;
     let nahiPos = 0;
     let geroPos = 0;
     let nahiMoney = 1500;
     let geroMoney = 1500;
-    let owners = {}; // tileId -> 'gero' | 'nahi'
-    let hasHotel = {}; // tileId -> boolean
+    let owners = {};
+    let hasHotel = {};
 
     function after(ms, fn) {
       const id = setTimeout(() => {
@@ -187,15 +203,24 @@
       timers = [];
     }
 
+    function setTurnBanner(who, subText) {
+      const isNahi = who === 'nahi';
+      turnBannerEl.classList.toggle('is-nahi', isNahi);
+      turnBannerEl.classList.toggle('is-gero', !isNahi);
+      turnTitleEl.textContent = isNahi ? '👑 TURNO DE NAHI' : '🎩 TURNO DE GERO';
+      turnSubEl.textContent = subText || '';
+      hudNahiEl.classList.toggle('is-turn', isNahi);
+      hudGeroEl.classList.toggle('is-turn', !isNahi);
+    }
+
+    function setSub(text) {
+      turnSubEl.textContent = text;
+    }
+
     function updateMoney() {
       moneyNahiEl.textContent = formatMoney(nahiMoney);
       moneyGeroEl.textContent = geroMoney <= 0 ? '$0' : formatMoney(geroMoney);
       hudGeroEl.classList.toggle('is-bankrupt', geroMoney <= 0);
-    }
-
-    function updateTurnHighlight(who) {
-      hudNahiEl.classList.toggle('is-turn', who === 'nahi');
-      hudGeroEl.classList.toggle('is-turn', who === 'gero');
     }
 
     function updateTokens() {
@@ -213,6 +238,15 @@
       };
       addTok(geroPos, 'is-gero', '🎩');
       addTok(nahiPos, 'is-nahi', '👑');
+    }
+
+    function pulseTileGlow(tileId) {
+      const cell = tileEls[tileId];
+      if (!cell) return;
+      cell.classList.remove('is-step-glow');
+      void cell.offsetWidth;
+      cell.classList.add('is-step-glow');
+      after(380, () => cell.classList.remove('is-step-glow'));
     }
 
     function updateOwnershipUI() {
@@ -233,11 +267,12 @@
     function spawnHearts(count) {
       heartsLayerEl.innerHTML = '';
       const emojis = ['💖', '💗', '💕', '💋', '✨'];
-      for (let i = 0; i < (count || 16); i++) {
+      const total = count || 16;
+      for (let i = 0; i < total; i++) {
         const s = document.createElement('span');
         s.className = 'truco-heart-burst';
         s.textContent = emojis[i % emojis.length];
-        const ang = (Math.PI * 2 * i) / (count || 16) + (Math.random() - 0.5) * 0.35;
+        const ang = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.35;
         const dist = 105 + Math.random() * 115;
         s.style.setProperty('--tx', `${Math.round(Math.cos(ang) * dist)}px`);
         s.style.setProperty('--ty', `${Math.round(Math.sin(ang) * dist - 18)}px`);
@@ -258,41 +293,47 @@
       if (bindFn) bindFn(modalSlotEl);
     }
 
-    function animateDice(d1, d2, onDone) {
+    // Slower, clearer dice tumble (8 ticks x 110ms + 580ms hold showing exact sum)
+    function animateDice(whoLabel, d1, d2, onDone) {
       if (window.SFX) window.SFX.playDiceRoll();
       die1El.classList.add('is-rolling');
       die2El.classList.add('is-rolling');
+      setSub(`${whoLabel} está tirando los dados…`);
       let ticks = 0;
       const tick = () => {
         ticks++;
-        if (ticks < 5) {
+        if (ticks < 8) {
           die1El.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6));
           die2El.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6));
-          after(75, tick);
+          after(110, tick);
         } else {
           die1El.innerHTML = dieSVG(d1);
           die2El.innerHTML = dieSVG(d2);
           die1El.classList.remove('is-rolling');
           die2El.classList.remove('is-rolling');
-          after(180, onDone);
+          setSub(`${whoLabel} sacó ${d1 + d2} (${d1} + ${d2})`);
+          after(580, onDone);
         }
       };
       tick();
     }
 
+    // Slower, readable tile-by-tile hops (340ms/step + 580ms landing pause)
     function hopToken(who, count, onDone) {
       let left = count;
       const stepOnce = () => {
         if (left <= 0) {
-          after(210, onDone);
+          after(580, onDone);
           return;
         }
         left--;
-        if (who === 'nahi') nahiPos = (nahiPos + 1) % TILES.length;
-        else geroPos = (geroPos + 1) % TILES.length;
+        const nextPos = ((who === 'nahi' ? nahiPos : geroPos) + 1) % TILES.length;
+        if (who === 'nahi') nahiPos = nextPos;
+        else geroPos = nextPos;
         updateTokens();
+        pulseTileGlow(nextPos);
         if (window.SFX) window.SFX.playTokenStep();
-        after(165, stepOnce);
+        after(340, stepOnce);
       };
       stepOnce();
     }
@@ -303,16 +344,15 @@
     }
 
     /* ---------------------------------------------------------------
-       TURN 1: Nahi lands on "Mi Tiempo" -> FREE + Gero pays her
-       Then Gero quickly lands on PARADA LIBRE
+       STEP 0 — NAHI Turn 1: 2 + 1 = 3 -> "Mi Tiempo" (FREE + $200)
     --------------------------------------------------------------- */
-    function runTurn1() {
+    function runNahiTurn1() {
       isBusy = true;
       setRollBtn('Tirando…', true);
-      statusEl.textContent = 'Tirando los dados…';
 
-      animateDice(1, 1, () => {
-        hopToken('nahi', 2, () => {
+      animateDice('Nahi', 2, 1, () => {
+        hopToken('nahi', 3, () => {
+          setSub('Nahi cayó en Mi Tiempo');
           showModal(
             `
             <div class="mono-card mono-card-deed">
@@ -336,20 +376,10 @@
               slot.querySelector('#mono-t1-ok').addEventListener('click', () => {
                 if (window.SFX) window.SFX.playTap();
                 hideModal();
-                // Quick snappy Gero turn -> Parada Libre (6)
-                updateTurnHighlight('gero');
-                statusEl.textContent = 'Ahora tira Gero…';
-                after(260, () => {
-                  animateDice(3, 3, () => {
-                    hopToken('gero', 6, () => {
-                      step = 1;
-                      isBusy = false;
-                      updateTurnHighlight('nahi');
-                      statusEl.textContent = 'Gero sacó 6 y cayó en Parada Libre 😅 — ¡Tu turno!';
-                      setRollBtn('🎲 Tirar dados', false);
-                    });
-                  });
-                });
+                step = 1;
+                isBusy = false;
+                setTurnBanner('gero', 'Ahora le toca tirar a Gero 🎲');
+                setRollBtn('🎲 Ver tirada de Gero', false);
               });
             }
           );
@@ -358,15 +388,35 @@
     }
 
     /* ---------------------------------------------------------------
-       TURN 2: Nahi lands on "SUERTE" -> Takes ALL properties + hotels!
+       STEP 1 — GERO Turn 1: 5 + 3 = 8 -> "PARADA LIBRE"
     --------------------------------------------------------------- */
-    function runTurn2() {
+    function runGeroTurn1() {
+      isBusy = true;
+      setRollBtn('Tirando Gero…', true);
+
+      animateDice('Gero', 5, 3, () => {
+        hopToken('gero', 8, () => {
+          setSub('Gero cayó en Parada Libre 😅');
+          after(900, () => {
+            step = 2;
+            isBusy = false;
+            setTurnBanner('nahi', '¡Tu turno otra vez, Nahi! Tirá los dados 🎲');
+            setRollBtn('🎲 Tirar dados', false);
+          });
+        });
+      });
+    }
+
+    /* ---------------------------------------------------------------
+       STEP 2 — NAHI Turn 2: 3 + 1 = 4 -> "SUERTE" (owns ALL 8 props!)
+    --------------------------------------------------------------- */
+    function runNahiTurn2() {
       isBusy = true;
       setRollBtn('Tirando…', true);
-      statusEl.textContent = 'Tirando los dados…';
 
-      animateDice(2, 1, () => {
-        hopToken('nahi', 3, () => {
+      animateDice('Nahi', 3, 1, () => {
+        hopToken('nahi', 4, () => {
+          setSub('¡Nahi cayó en SUERTE ❓!');
           showModal(
             `
             <div class="mono-card mono-card-chance">
@@ -388,24 +438,22 @@
               slot.querySelector('#mono-t2-ok').addEventListener('click', () => {
                 if (window.SFX) window.SFX.playTap();
                 hideModal();
-                statusEl.textContent = '¡Todas las propiedades ahora son de Nahi! 🏨';
-                // Sequential pink-gold flip across all 6 property tiles
+                setSub('¡Todas las propiedades pasan a ser de Nahi! 🏨');
                 PROP_IDS.forEach((pid, idx) => {
-                  after(idx * 95, () => {
+                  after(idx * 170, () => {
                     owners[pid] = 'nahi';
                     hasHotel[pid] = true;
                     updateOwnershipUI();
                     tileEls[pid].classList.remove('is-claim-pop');
                     void tileEls[pid].offsetWidth;
                     tileEls[pid].classList.add('is-claim-pop');
-                    if (window.SFX) window.SFX.playGrapePop(idx * 2);
+                    if (window.SFX) window.SFX.playGrapePop(Math.min(11, idx + 2));
                   });
                 });
-                after(PROP_IDS.length * 95 + 320, () => {
-                  step = 2;
+                after(PROP_IDS.length * 170 + 650, () => {
+                  step = 3;
                   isBusy = false;
-                  updateTurnHighlight('nahi');
-                  statusEl.textContent = '¡Sos dueña de todo! Tirale una vez más 🎲';
+                  setTurnBanner('nahi', '¡Sos dueña de todo! Tirale una vez más 🎲');
                   setRollBtn('🎲 Tirar dados', false);
                 });
               });
@@ -416,24 +464,22 @@
     }
 
     /* ---------------------------------------------------------------
-       TURN 3: Nahi lands on "¡A LA CÁRCEL!" -> "Presa por robarme el corazón"
-               + Get Out of Jail Free card ("Válida por un beso a Gero 💋")
+       STEP 3 — NAHI Turn 3: 3 + 2 = 5 -> "¡A LA CÁRCEL!" (tile 12 -> 4)
     --------------------------------------------------------------- */
-    function runTurn3() {
+    function runNahiTurn3() {
       isBusy = true;
       setRollBtn('Tirando…', true);
-      statusEl.textContent = 'Tirando los dados…';
 
-      animateDice(2, 2, () => {
-        hopToken('nahi', 4, () => {
+      animateDice('Nahi', 3, 2, () => {
+        hopToken('nahi', 5, () => {
           if (window.SFX) window.SFX.playJailSiren();
-          statusEl.textContent = '🚔 ¡¡A LA CÁRCEL!!';
-          after(460, () => {
-            nahiPos = 3; // Jump straight behind the jail bars!
+          setSub('🚔 ¡A la cárcel! Por robarme el corazón…');
+          after(900, () => {
+            nahiPos = 4; // Jump behind the jail bars!
             updateTokens();
-            tileEls[3].classList.add('is-jail-flash');
-            after(420, () => {
-              tileEls[3].classList.remove('is-jail-flash');
+            tileEls[4].classList.add('is-jail-flash');
+            after(700, () => {
+              tileEls[4].classList.remove('is-jail-flash');
               showModal(
                 `
                 <div class="mono-card mono-card-jail">
@@ -461,12 +507,11 @@
                   slot.querySelector('#mono-t3-ok').addEventListener('click', () => {
                     if (window.SFX) window.SFX.playGrapePop(8);
                     spawnHearts(14);
-                    after(520, () => {
+                    after(650, () => {
                       hideModal();
-                      step = 3;
+                      step = 4;
                       isBusy = false;
-                      updateTurnHighlight('gero');
-                      statusEl.textContent = '¡Libre con un beso! Ahora le toca tirar a Gero…';
+                      setTurnBanner('gero', '¡Libre con un beso! Última tirada: Gero 🎲');
                       setRollBtn('🎲 Ver tirada de Gero', false);
                     });
                   });
@@ -479,27 +524,26 @@
     }
 
     /* ---------------------------------------------------------------
-       TURN 4: Gero lands on "Mi Corazón" (Hotel $∞) -> BANCARROTA!
+       STEP 4 — GERO Turn 2: 4 + 3 = 7 -> "Corazón de Gero" -> BANCARROTA
     --------------------------------------------------------------- */
-    function runTurn4() {
+    function runGeroTurn2() {
       isBusy = true;
       setRollBtn('Tirando Gero…', true);
-      statusEl.textContent = 'Gero tira los dados…';
 
-      animateDice(3, 2, () => {
-        hopToken('gero', 5, () => {
+      animateDice('Gero', 4, 3, () => {
+        hopToken('gero', 7, () => {
           geroMoney = 0;
           updateMoney();
-          statusEl.textContent = '💔 Gero cayó en Mi Corazón (Hotel de Nahi)… ¡BANCARROTA!';
+          setSub('💔 Gero cayó en Corazón de Gero (Hotel de Nahi)… ¡BANCARROTA!');
           if (window.SFX) window.SFX.playLoveReveal();
 
-          after(680, () => {
+          after(1200, () => {
             showModal(
               `
               <div class="mono-card mono-card-bankrupt">
                 <div class="mono-card-band" style="background:linear-gradient(135deg,#1a4ba3,#0e2d6b)">
                   <span class="mono-card-kicker">Escritura de propiedad</span>
-                  <h3>MI CORAZÓN Y TODO LO MÍO</h3>
+                  <h3>CORAZÓN DE GERO Y TODO LO MÍO</h3>
                 </div>
                 <div class="mono-card-body">
                   <div class="mono-stamp-bankrupt">BANCARROTA</div>
@@ -526,7 +570,7 @@
                 });
               }
             );
-            step = 4;
+            step = 5;
             isBusy = false;
           });
         });
@@ -536,10 +580,11 @@
     rollBtn.addEventListener('click', () => {
       if (isBusy) return;
       if (window.SFX) window.SFX.playTap();
-      if (step === 0) runTurn1();
-      else if (step === 1) runTurn2();
-      else if (step === 2) runTurn3();
-      else if (step === 3) runTurn4();
+      if (step === 0) runNahiTurn1();
+      else if (step === 1) runGeroTurn1();
+      else if (step === 2) runNahiTurn2();
+      else if (step === 3) runNahiTurn3();
+      else if (step === 4) runGeroTurn2();
     });
 
     function resetGame() {
@@ -557,15 +602,14 @@
         hasHotel[id] = false;
       });
       hideModal();
-      die1El.innerHTML = dieSVG(1);
-      die2El.innerHTML = dieSVG(1);
+      die1El.innerHTML = dieSVG(2);
+      die2El.innerHTML = dieSVG(5);
       die1El.classList.remove('is-rolling');
       die2El.classList.remove('is-rolling');
       updateMoney();
       updateOwnershipUI();
       updateTokens();
-      updateTurnHighlight('nahi');
-      statusEl.textContent = '¡Tu turno, Nahi! Tirá los dados 🎲';
+      setTurnBanner('nahi', 'Tocá el botón para tirar los dados 🎲');
       setRollBtn('🎲 Tirar dados', false);
     }
 
