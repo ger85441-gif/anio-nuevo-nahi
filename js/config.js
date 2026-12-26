@@ -1,0 +1,44 @@
+// Cambiar a false antes de enviar a Nahi
+const TEST_MODE = false;
+
+window.APP_CONFIG = {
+  TEST_MODE: TEST_MODE,
+  TARGET_ISO: '2027-01-01T00:00:00-03:00',
+
+  // Texto exacto de la carta (Escena 3)
+  LETTER_TEXT:
+    'Feliz año nuevo, mi amor. Me alegra saber que no te quedas en mi 2026 y que vas a seguir en mi vida durante 2027. sos el amor de mi vida, la carta no es muy larga, no puedo escribir nada que no sepas o que no te haya dicho antes, solamente, gracias, gracias por estar para mi en los malos y buenos momentos, gracias por aguantar mi manera de amar asfixiante y mi inmadurez, te amo muchisimo gorda.',
+
+  // Exactamente las 12 uvas (Escena 4)
+  GRAPES_LIST: [
+    'besar tu frente',
+    'abrazarte',
+    'tus ojos',
+    'tu altura',
+    'tu forma de ser (lo que más me gusta)',
+    'la paz que me das',
+    'apoyarme en tus hombros',
+    'tus mates lavados',
+    'tu habilidad de maquillar, sos la mejor',
+    'tu amor con tus gatitos',
+    'tu amor con tus hermanos',
+    'todo lo que sos'
+  ],
+
+  // Fotos reutilizadas de la página de Navidad (Escena 5)
+  PHOTOS: [
+    { id: '01', title: 'Segunda cita', img: 'images/01-segunda-cita.jpg', pos: 'center center' },
+    { id: '02', title: 'Foto de cerca', img: 'images/02-foto-de-cerca.jpg', pos: 'center center' },
+    { id: '03', title: 'Moto Moto', img: 'images/03-moto-moto.jpg', pos: 'center 30%' },
+    { id: '04', title: 'Renegar', img: 'images/04-renegar.jpg', pos: 'center 25%' },
+    { id: '05', title: 'Hermosa', img: 'images/05-hermosa.jpg', pos: 'center 25%' },
+    { id: '06', title: 'Noche', img: 'images/06-noche.jpg', pos: 'center 35%' },
+    { id: '07', title: 'Durmiendo', img: 'images/07-durmiendo.jpg', pos: 'center 30%' },
+    { id: '08', title: 'Jugando Brawl', img: 'images/08-jugando-brawl.jpg', pos: 'center 35%' },
+    { id: '09', title: 'Durmiendo yo', img: 'images/09-durmiendo-yo.jpg', pos: 'center 25%' },
+    { id: '10', title: 'River Campeón', img: 'images/10-river-campeon.jpg', pos: 'center 25%' }
+  ],
+
+  // Texto exacto final (Escena 8)
+  FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
+};
