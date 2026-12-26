@@ -1262,7 +1262,660 @@ body {
 }
 
 /* =====================================================================
-   SCENE 7: Dumpling Squishy Interactive
+   SCENE 7: Truco Argentino Minigame (Classic Wood Table)
+===================================================================== */
+.scene-truco {
+  justify-content: stretch;
+  align-items: center;
+  padding: max(2.9rem, calc(env(safe-area-inset-top) + 2.5rem)) 0 max(62px, calc(env(safe-area-inset-bottom) + 56px));
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #3a2314 0%, #1b1008 78%, #0e0804 100%);
+}
+
+.truco-shell {
+  width: min(100%, 440px);
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  box-shadow: 0 0 42px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 178, 0.03) 0px,
+      rgba(255, 224, 178, 0.03) 2px,
+      transparent 2px,
+      transparent 24px
+    ),
+    linear-gradient(180deg, #5e3b1e 0%, #8e6132 18%, #a67843 52%, #7d5024 85%, #3c2210 100%);
+}
+
+/* Scoreboard Header */
+.truco-scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  background: linear-gradient(180deg, #24160c 0%, #170e07 100%);
+  border-bottom: 2px solid #8a6432;
+  color: #f8e9c9;
+  flex-shrink: 0;
+  z-index: 6;
+}
+
+.score-side {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.score-name {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #f6d38b;
+}
+
+.tally-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tally-box {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.score-target {
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
+  color: #f6d38b;
+  border-left: 1px solid rgba(246, 211, 139, 0.32);
+  padding-left: 0.45rem;
+}
+
+/* Table inner stage */
+.truco-table {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem 0.6rem 0.25rem;
+  overflow: hidden;
+}
+
+/* Subtle cloth vignette */
+.truco-table::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, rgba(255, 232, 184, 0.14) 0%, rgba(26, 14, 6, 0.42) 100%);
+  pointer-events: none;
+}
+
+.truco-opponent-row {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.truco-props {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+
+.truco-deck {
+  width: 38px;
+  height: 54px;
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.48));
+  transform: rotate(-4deg);
+}
+
+.truco-mini-mate {
+  font-size: 1.55rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.truco-opp-right {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  position: relative;
+}
+
+.truco-opp-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.truco-opp-tag {
+  background: rgba(20, 12, 6, 0.8);
+  border: 1px solid rgba(246, 211, 139, 0.42);
+  color: #fff4dd;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.truco-opp-backs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 36px;
+}
+
+.truco-mini-back {
+  width: 24px;
+  height: 34px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.42));
+}
+
+.truco-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #f6d38b;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.52);
+  background: #22130a;
+  flex-shrink: 0;
+}
+
+.truco-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.truco-avatar-nahi img {
+  object-position: 55% 24%;
+}
+
+/* Speech bubbles */
+.truco-bubble {
+  max-width: 185px;
+  padding: 0.4rem 0.65rem;
+  border-radius: 12px;
+  background: #fffcf5;
+  color: #20130a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.24;
+  text-align: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+  border: 1.5px solid #d9c298;
+  z-index: 8;
+}
+
+.truco-bubble[hidden] {
+  display: none !important;
+}
+
+.truco-bubble-gero {
+  position: absolute;
+  top: 4px;
+  right: 112px;
+  width: max-content;
+  max-width: 175px;
+}
+
+.truco-bubble-gero.is-romantic {
+  background: linear-gradient(135deg, #fff0f7 0%, #ffe3f0 100%);
+  border-color: #ff69b4;
+  color: #7a0f44;
+  font-size: 0.84rem;
+  box-shadow: 0 0 18px rgba(255, 105, 180, 0.7), 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+.truco-bubble-nahi {
+  position: relative;
+  z-index: 8;
+  align-self: flex-start;
+  margin-left: 52px;
+  margin-bottom: -4px;
+  background: #fffaf0;
+  border-color: #f6d38b;
+}
+
+.truco-bubble.is-pop {
+  animation: cardPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle phase pill */
+.truco-hint-pill {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(20, 11, 5, 0.72);
+  border: 1px solid rgba(246, 211, 139, 0.38);
+  color: #ffe8a3;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  max-width: 96%;
+}
+
+.truco-hint-pill[hidden] {
+  visibility: hidden;
+}
+
+/* Center 3 trick slots */
+.truco-board {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.3rem 0.15rem;
+}
+
+.truco-slot {
+  height: 100%;
+  max-height: 228px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 12px;
+  background: rgba(26, 14, 5, 0.14);
+  border: 1px dashed rgba(246, 211, 139, 0.16);
+}
+
+.truco-played {
+  width: min(86%, 84px);
+  aspect-ratio: 100 / 140;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.48));
+}
+
+.truco-played:empty {
+  display: none;
+}
+
+.truco-played-gero {
+  margin-bottom: -36px;
+  z-index: 2;
+  transform: rotate(-3deg);
+}
+
+.truco-played-nahi {
+  z-index: 3;
+  transform: rotate(3deg);
+}
+
+.truco-played.is-slap {
+  animation: cardSlap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardSlap {
+  0% { transform: scale(1.24) translateY(-10px) rotate(6deg); opacity: 0.7; }
+  100% { transform: scale(1) translateY(0) rotate(2deg); opacity: 1; }
+}
+
+/* Hand area */
+.truco-hand-area {
+  position: relative;
+  z-index: 5;
+  height: 158px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.truco-avatar-nahi {
+  position: absolute;
+  left: 2px;
+  bottom: 6px;
+  z-index: 16;
+}
+
+.truco-player-hand {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 152px;
+  padding-left: 24px;
+}
+
+.truco-hand-card {
+  width: 100px;
+  aspect-ratio: 100 / 140;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  margin-left: -18px;
+  transform: translateY(var(--drop, 0px)) rotate(var(--rot, 0deg));
+  transition: transform 0.18s ease, filter 0.18s ease;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.54));
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.truco-hand-card:first-child {
+  margin-left: 0;
+}
+
+.truco-hand-card:hover,
+.truco-hand-card:active {
+  transform: translateY(calc(var(--drop, 0px) - 16px)) rotate(var(--rot, 0deg)) scale(1.04);
+  z-index: 30 !important;
+}
+
+.truco-hand-card.is-nudge {
+  animation: cardNudge 0.35s ease;
+}
+
+@keyframes cardNudge {
+  0%, 100% { transform: translateY(var(--drop, 0px)) rotate(var(--rot, 0deg)); }
+  25% { transform: translateY(calc(var(--drop, 0px) - 8px)) rotate(calc(var(--rot, 0deg) - 5deg)); }
+  75% { transform: translateY(calc(var(--drop, 0px) - 4px)) rotate(calc(var(--rot, 0deg) + 5deg)); }
+}
+
+.truco-card-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Split Quiero / No Quiero / Vale Cuatro bar */
+.truco-response-bar {
+  position: absolute;
+  left: 58px;
+  right: 8px;
+  bottom: 6px;
+  z-index: 40;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 2px solid #c99d56;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+}
+
+.truco-response-bar[hidden] {
+  display: none !important;
+}
+
+.truco-resp-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0.45rem 0.5rem;
+  border: 0;
+  color: #fffdf5;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  border-right: 1px solid rgba(255, 224, 150, 0.35);
+}
+
+.truco-resp-btn:last-child {
+  border-right: 0;
+}
+
+.truco-resp-btn.is-quiero {
+  background: linear-gradient(180deg, #3b631d 0%, #24400f 100%);
+}
+
+.truco-resp-btn.is-no-quiero {
+  background: linear-gradient(180deg, #6b1d12 0%, #411009 100%);
+}
+
+.truco-resp-btn.is-vale4 {
+  background: linear-gradient(180deg, #e7b53c 0%, #b5770f 100%);
+  color: #271203;
+  animation: goldGlowPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes goldGlowPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+
+/* Classic 4-tab bottom chant bar */
+.truco-chant-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: linear-gradient(180deg, #21140b 0%, #0e0804 100%);
+  border-top: 2px solid #9f753a;
+  flex-shrink: 0;
+  z-index: 6;
+}
+
+.truco-chant-btn {
+  min-height: 44px;
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  border-right: 1px solid rgba(201, 157, 86, 0.3);
+  background: transparent;
+  color: #fff3d6;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.truco-chant-btn:last-child {
+  border-right: 0;
+}
+
+.truco-chant-btn:disabled {
+  color: rgba(255, 243, 214, 0.28);
+  cursor: not-allowed;
+}
+
+.truco-chant-btn:not(:disabled):active {
+  background: rgba(246, 211, 139, 0.2);
+}
+
+.truco-chant-btn.is-pulse {
+  color: #ffe88a;
+  background: rgba(246, 211, 139, 0.14);
+  animation: chantPulse 1.15s ease-in-out infinite;
+}
+
+@keyframes chantPulse {
+  0%, 100% { box-shadow: inset 0 0 0 0 rgba(255, 214, 102, 0.1); }
+  50% { box-shadow: inset 0 0 14px 0 rgba(255, 214, 102, 0.45); }
+}
+
+/* Secret Love Card 3D Reveal Modal (mounted on document.body) */
+.truco-love-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 960;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at center, rgba(66, 16, 46, 0.92), rgba(10, 4, 16, 0.96));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.truco-love-overlay[hidden] {
+  display: none !important;
+}
+
+.truco-love-hearts {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.truco-heart-burst {
+  position: absolute;
+  font-size: 1.45rem;
+  opacity: 0;
+  animation: heartBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heartBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15); }
+}
+
+.truco-love-stage {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+.truco-flip-perspective {
+  width: min(74vw, 260px);
+  aspect-ratio: 100 / 140;
+  perspective: 1100px;
+}
+
+.truco-flip-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.truco-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.truco-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.truco-flip-front {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, #6e1038 0%, #3d0720 55%, #8c1747 100%);
+  border: 3px solid #f6d38b;
+  padding: 12px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 38px rgba(255, 114, 179, 0.55);
+}
+
+.love-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border: 1.5px solid rgba(246, 211, 139, 0.72);
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.1rem 0.9rem;
+  gap: 0.65rem;
+}
+
+.love-corner {
+  position: absolute;
+  font-size: 1.05rem;
+  color: #f6d38b;
+  line-height: 1;
+}
+
+.love-corner.tl { top: 8px; left: 10px; }
+.love-corner.tr { top: 8px; right: 10px; }
+.love-corner.bl { bottom: 8px; left: 10px; }
+.love-corner.br { bottom: 8px; right: 10px; }
+
+.love-emblem {
+  font-size: 2.35rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 14px rgba(255, 125, 181, 0.75));
+}
+
+.love-kicker {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #f6d38b;
+}
+
+.love-message {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 4.5vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff6fa;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.love-sig {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffd6e8;
+}
+
+.truco-love-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.truco-love-actions.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* =====================================================================
+   SCENE 8: Dumpling Squishy Interactive
 ===================================================================== */
 .scene-dumpling {
   justify-content: flex-start;
@@ -1377,7 +2030,7 @@ body {
 }
 
 /* =====================================================================
-   SCENE 8: Finale
+   SCENE 9: Finale
 ===================================================================== */
 .scene-finale {
   overflow: hidden;
