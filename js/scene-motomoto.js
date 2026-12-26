@@ -110,7 +110,7 @@
     let blinkTimer = 2.6;
     let isBlinking = false;
     let particles = [];
-    let fishTreat = null; // { progress, startX, startY }
+    let fishTreat = null;
 
     function after(ms, fn) {
       const id = setTimeout(() => {
@@ -161,7 +161,7 @@
       for (let i = 0; i < (count || 6); i++) {
         particles.push({
           text: glyphs[Math.floor(Math.random() * glyphs.length)],
-          x: cx + (Math.random() - 0.5) * 86,
+          x: cx + (Math.random() - 0.5) * 90,
           y: cy + (Math.random() - 0.5) * 34,
           vx: (Math.random() - 0.5) * 34,
           vy: -42 - Math.random() * 44,
@@ -172,7 +172,7 @@
       }
     }
 
-    function registerMimo(line, kind) {
+    function registerMimo(line) {
       if (completed) {
         setSpeech(line || 'Prrr… gracias por seguir mimándome 💕');
         return;
@@ -204,13 +204,13 @@
     function triggerPet(px, py) {
       vsx += 2.2;
       vsy -= 2.1;
-      vtilt += (Math.random() - 0.5) * 1.6;
+      vtilt += (Math.random() - 0.5) * 1.4;
       earTwitch = 1;
-      mood = 'happy';
-      moodTimer = 1.6;
+      mood = completed ? 'cuddle' : 'happy';
+      moodTimer = completed ? 99 : 1.6;
       spawnParticles('hearts', 5, px, py);
       if (window.SFX) window.SFX.playCatPurr();
-      registerMimo('Prrr… qué rico mimo 💕', 'pet');
+      registerMimo('Prrr… qué rico mimo 💕');
     }
 
     function triggerFeed() {
@@ -222,18 +222,18 @@
       earTwitch = 0.85;
       if (window.SFX) window.SFX.playCatMunch();
       spawnParticles('fish', 6, w / 2, h * 0.48);
-      registerMimo('¡Ñam ñam! Qué rica comidita 🐟✨', 'feed');
+      registerMimo('¡Ñam ñam! Qué rica comidita 🐟✨');
     }
 
     function triggerCuddle() {
       vsx += 2.5;
-      vsy -= 2.6;
+      vsy -= 2.5;
       earTwitch = 0.6;
       mood = 'cuddle';
-      moodTimer = 2.4;
+      moodTimer = 3.0;
       if (window.SFX) window.SFX.playCatPurr();
       spawnParticles('purr', 7, w / 2, h * 0.44);
-      registerMimo('Qué calentito con vos, Nahi 🐾💗', 'cuddle');
+      registerMimo('Panza arriba con vos, Nahi 🐾💗');
     }
 
     /* ---------------------------------------------------------------
@@ -258,8 +258,7 @@
       } else {
         vsx += 1.2;
         vsy -= 1.2;
-        mood = 'happy';
-        moodTimer = 1.2;
+        if (!completed) { mood = 'happy'; moodTimer = 1.2; }
         spawnParticles('hearts', 2, petStart.x, petStart.y);
       }
     }
@@ -270,7 +269,7 @@
       const dist = Math.hypot(pt.x - petStart.x, pt.y - petStart.y);
       if (dist > 14 && !strokeMoved) {
         strokeMoved = true;
-        tilt = Math.max(-0.1, Math.min(0.1, (pt.x - petStart.x) * 0.002));
+        tilt = Math.max(-0.08, Math.min(0.08, (pt.x - petStart.x) * 0.002));
       }
       if (dist > 10 && Math.random() < 0.28) {
         spawnParticles('hearts', 1, pt.x, pt.y - 10);
@@ -309,34 +308,31 @@
     });
 
     /* ---------------------------------------------------------------
-       Kawaii Moto Moto Renderer (Fluffy Orange & White Tabby on
-       Cozy Red-and-White Checkered Blanket)
+       Drawing Helpers: Cozy Checkered Blanket & Mini Penguin Plushie
     --------------------------------------------------------------- */
     function drawBlanket(cx, baseY, s) {
       g.save();
-      const bw = s * 2.55;
+      const bw = s * 3.05;
       const bh = s * 0.62;
       const bx = cx - bw / 2;
-      const by = baseY - bh * 0.42;
+      const by = baseY - bh * 0.44;
 
       g.beginPath();
       g.roundRect(bx, by, bw, bh, s * 0.28);
       g.save();
       g.clip();
 
-      // Red & cream checkered blanket inspired by 03-moto-moto.jpg
-      const sq = s * 0.32;
+      const sq = s * 0.31;
       for (let row = 0; row < 4; row++) {
-        for (let col = 0; col < 10; col++) {
-          g.fillStyle = (row + col) % 2 === 0 ? '#e04f5f' : '#fff5ea';
+        for (let col = 0; col < 12; col++) {
+          g.fillStyle = (row + col) % 2 === 0 ? '#d84a5a' : '#fff5ea';
           g.fillRect(bx + col * sq, by + row * sq, sq + 1, sq + 1);
         }
       }
-      // Subtle top cushion shading
       const shade = g.createLinearGradient(0, by, 0, by + bh);
       shade.addColorStop(0, 'rgba(255,255,255,0.22)');
-      shade.addColorStop(0.65, 'rgba(0,0,0,0)');
-      shade.addColorStop(1, 'rgba(92,16,28,0.26)');
+      shade.addColorStop(0.62, 'rgba(0,0,0,0)');
+      shade.addColorStop(1, 'rgba(84,18,28,0.28)');
       g.fillStyle = shade;
       g.fillRect(bx, by, bw, bh);
       g.restore();
@@ -347,10 +343,353 @@
       g.restore();
     }
 
+    // Mini penguin plushie with red plaid scarf (from Photo #1!)
+    function drawPenguinPlush(px, py, s) {
+      g.save();
+      g.translate(px, py);
+      g.rotate(0.14);
+
+      // Soft shadow
+      g.fillStyle = 'rgba(100, 30, 46, 0.18)';
+      g.beginPath();
+      g.ellipse(0, s * 0.34, s * 0.28, s * 0.08, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Tiny orange feet
+      g.fillStyle = '#f59e0b';
+      g.beginPath();
+      g.ellipse(-s * 0.12, s * 0.31, s * 0.09, s * 0.045, 0, 0, Math.PI * 2);
+      g.ellipse(s * 0.12, s * 0.31, s * 0.09, s * 0.045, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Plump dark body
+      g.fillStyle = '#26232c';
+      g.strokeStyle = '#141218';
+      g.lineWidth = 1.6;
+      g.beginPath();
+      g.ellipse(0, s * 0.02, s * 0.26, s * 0.31, 0, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+
+      // White belly + face mask
+      g.fillStyle = '#fffaf4';
+      g.beginPath();
+      g.ellipse(0, s * 0.08, s * 0.17, s * 0.21, 0, 0, Math.PI * 2);
+      g.fill();
+      g.beginPath();
+      g.ellipse(-s * 0.07, -s * 0.14, s * 0.1, s * 0.09, 0, 0, Math.PI * 2);
+      g.ellipse(s * 0.07, -s * 0.14, s * 0.1, s * 0.09, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Flippers
+      g.fillStyle = '#26232c';
+      g.beginPath();
+      g.ellipse(-s * 0.26, s * 0.06, s * 0.065, s * 0.15, 0.35, 0, Math.PI * 2);
+      g.ellipse(s * 0.26, s * 0.06, s * 0.065, s * 0.15, -0.35, 0, Math.PI * 2);
+      g.fill();
+
+      // Cute red knit hat
+      g.fillStyle = '#d13646';
+      g.beginPath();
+      g.arc(0, -s * 0.23, s * 0.17, Math.PI, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#fff6f0';
+      g.beginPath();
+      g.arc(0, -s * 0.39, s * 0.055, 0, Math.PI * 2);
+      g.fill();
+
+      // Eyes & beak
+      g.fillStyle = '#18141a';
+      g.beginPath();
+      g.arc(-s * 0.075, -s * 0.15, s * 0.028, 0, Math.PI * 2);
+      g.arc(s * 0.075, -s * 0.15, s * 0.028, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#ffffff';
+      g.beginPath();
+      g.arc(-s * 0.083, -s * 0.158, s * 0.01, 0, Math.PI * 2);
+      g.arc(s * 0.067, -s * 0.158, s * 0.01, 0, Math.PI * 2);
+      g.fill();
+
+      g.fillStyle = '#f59e0b';
+      g.beginPath();
+      g.moveTo(-s * 0.055, -s * 0.1);
+      g.lineTo(s * 0.055, -s * 0.1);
+      g.lineTo(0, -s * 0.03);
+      g.closePath();
+      g.fill();
+
+      // Red plaid scarf
+      g.fillStyle = '#b91c2e';
+      g.strokeStyle = '#5c0c16';
+      g.lineWidth = 1.1;
+      g.beginPath();
+      g.roundRect(-s * 0.21, -s * 0.03, s * 0.42, s * 0.085, 4);
+      g.fill();
+      g.stroke();
+      g.fillStyle = '#fca5a5';
+      g.fillRect(-s * 0.13, -s * 0.025, s * 0.04, s * 0.075);
+      g.fillRect(s * 0.05, -s * 0.025, s * 0.04, s * 0.075);
+
+      g.restore();
+    }
+
+    function drawEar(dir, unit, twitch) {
+      g.save();
+      g.translate(dir * unit * 0.44, -unit * 0.34);
+      g.rotate(dir * 0.26 + twitch);
+      g.fillStyle = '#e69f54';
+      g.strokeStyle = '#8d5320';
+      g.lineWidth = 2.1;
+      g.beginPath();
+      g.moveTo(-unit * 0.24, unit * 0.2);
+      g.quadraticCurveTo(-unit * 0.05, -unit * 0.42, 0, -unit * 0.44);
+      g.quadraticCurveTo(unit * 0.1, -unit * 0.32, unit * 0.25, unit * 0.2);
+      g.closePath();
+      g.fill();
+      g.stroke();
+      // Soft pale-pink inner ear (Photo #2)
+      g.fillStyle = '#f5b8c7';
+      g.beginPath();
+      g.moveTo(-unit * 0.12, unit * 0.11);
+      g.lineTo(0, -unit * 0.27);
+      g.lineTo(unit * 0.13, unit * 0.11);
+      g.closePath();
+      g.fill();
+      // Fluffy white ear tufts
+      g.strokeStyle = '#fffaf2';
+      g.lineWidth = 2.1;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(-dir * unit * 0.08, unit * 0.08);
+      g.lineTo(dir * unit * 0.04, -unit * 0.02);
+      g.moveTo(-dir * unit * 0.04, unit * 0.13);
+      g.lineTo(dir * unit * 0.07, unit * 0.05);
+      g.stroke();
+      g.restore();
+    }
+
+    function drawMotoFace(unit, isBellyUp) {
+      // Fluffy cheek ruffs
+      g.fillStyle = '#f1b56e';
+      [-1, 1].forEach((dir) => {
+        g.beginPath();
+        g.ellipse(dir * unit * 0.56, unit * 0.12, unit * 0.22, unit * 0.16, dir * 0.22, 0, Math.PI * 2);
+        g.fill();
+      });
+
+      // Soft round honey-ginger head
+      const headGrad = g.createRadialGradient(-unit * 0.15, -unit * 0.22, unit * 0.12, 0, 0, unit * 0.78);
+      headGrad.addColorStop(0, '#fae0b4');
+      headGrad.addColorStop(0.58, '#e8a257');
+      headGrad.addColorStop(1, '#c87c34');
+      g.fillStyle = headGrad;
+      g.strokeStyle = '#8d5320';
+      g.lineWidth = 2.2;
+      g.beginPath();
+      g.ellipse(0, 0, unit * 0.67, unit * 0.54, 0, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+
+      // White fluffy muzzle + signature white vertical nose blaze (Photo #2!)
+      g.fillStyle = '#fffcf7';
+      g.beginPath();
+      g.ellipse(0, unit * 0.22, unit * 0.39, unit * 0.26, 0, 0, Math.PI * 2);
+      g.fill();
+      g.beginPath();
+      g.moveTo(-unit * 0.16, unit * 0.12);
+      g.quadraticCurveTo(-unit * 0.09, -unit * 0.18, 0, -unit * 0.24);
+      g.quadraticCurveTo(unit * 0.09, -unit * 0.18, unit * 0.16, unit * 0.12);
+      g.closePath();
+      g.fill();
+
+      // Delicate honey-ginger tabby forehead "M" stripes
+      g.strokeStyle = 'rgba(168, 92, 24, 0.58)';
+      g.lineWidth = unit * 0.058;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(0, -unit * 0.44);
+      g.lineTo(0, -unit * 0.29);
+      g.moveTo(-unit * 0.2, -unit * 0.39);
+      g.lineTo(-unit * 0.14, -unit * 0.22);
+      g.moveTo(unit * 0.2, -unit * 0.39);
+      g.lineTo(unit * 0.14, -unit * 0.22);
+      g.stroke();
+
+      // Soft warm blush cheeks
+      const cheekA = mood === 'happy' || mood === 'cuddle' ? 0.56 : 0.28;
+      g.fillStyle = `rgba(255, 130, 165, ${cheekA})`;
+      g.beginPath();
+      g.ellipse(-unit * 0.38, unit * 0.15, unit * 0.13, unit * 0.075, 0, 0, Math.PI * 2);
+      g.ellipse(unit * 0.38, unit * 0.15, unit * 0.13, unit * 0.075, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Eyes (Warm hazel-olive/golden-amber real Moto Moto eyes when idle!)
+      g.lineCap = 'round';
+      if (mood === 'happy') {
+        g.strokeStyle = '#3b2416';
+        g.lineWidth = 3.1;
+        g.beginPath();
+        g.arc(-unit * 0.24, unit * 0.02, unit * 0.095, Math.PI * 1.15, Math.PI * 1.85);
+        g.stroke();
+        g.beginPath();
+        g.arc(unit * 0.24, unit * 0.02, unit * 0.095, Math.PI * 1.15, Math.PI * 1.85);
+        g.stroke();
+      } else if (mood === 'cuddle' || isBellyUp) {
+        g.strokeStyle = '#3b2416';
+        g.lineWidth = 2.9;
+        g.beginPath();
+        g.arc(-unit * 0.24, -unit * 0.03, unit * 0.095, Math.PI * 0.15, Math.PI * 0.85);
+        g.stroke();
+        g.beginPath();
+        g.arc(unit * 0.24, -unit * 0.03, unit * 0.095, Math.PI * 0.15, Math.PI * 0.85);
+        g.stroke();
+      } else if (isBlinking) {
+        g.strokeStyle = '#3b2416';
+        g.lineWidth = 2.9;
+        g.beginPath();
+        g.moveTo(-unit * 0.32, -unit * 0.02);
+        g.lineTo(-unit * 0.16, -unit * 0.02);
+        g.moveTo(unit * 0.16, -unit * 0.02);
+        g.lineTo(unit * 0.32, -unit * 0.02);
+        g.stroke();
+      } else {
+        [-1, 1].forEach((dir) => {
+          const ex = dir * unit * 0.24;
+          const ey = -unit * 0.025;
+          // Hazel-olive iris gradient (Photo #2)
+          const iris = g.createRadialGradient(ex, ey, unit * 0.02, ex, ey, unit * 0.115);
+          iris.addColorStop(0, '#c8c26d');
+          iris.addColorStop(0.7, '#8f8b4d');
+          iris.addColorStop(1, '#585228');
+          g.fillStyle = iris;
+          g.strokeStyle = '#2d1c12';
+          g.lineWidth = 1.8;
+          g.beginPath();
+          g.arc(ex, ey, unit * 0.105, 0, Math.PI * 2);
+          g.fill();
+          g.stroke();
+          // Crisp dark oval pupil
+          g.fillStyle = '#1b1410';
+          g.beginPath();
+          g.ellipse(ex, ey, unit * 0.056, unit * 0.072, 0, 0, Math.PI * 2);
+          g.fill();
+          // Twin bright catchlights
+          g.fillStyle = '#ffffff';
+          g.beginPath();
+          g.arc(ex - unit * 0.032, ey - unit * 0.038, unit * 0.03, 0, Math.PI * 2);
+          g.arc(ex + unit * 0.026, ey + unit * 0.028, unit * 0.015, 0, Math.PI * 2);
+          g.fill();
+        });
+      }
+
+      // Baby-pink nose
+      g.fillStyle = '#f28fa8';
+      g.strokeStyle = '#b95c75';
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(-unit * 0.068, unit * 0.1);
+      g.quadraticCurveTo(0, unit * 0.08, unit * 0.068, unit * 0.1);
+      g.lineTo(0, unit * 0.18);
+      g.closePath();
+      g.fill();
+      g.stroke();
+
+      // SIGNATURE tiny dark freckle/spot on Moto Moto's nose bridge (Photo #2!)
+      g.fillStyle = '#3d2822';
+      g.beginPath();
+      g.ellipse(unit * 0.055, unit * 0.07, unit * 0.022, unit * 0.016, 0.25, 0, Math.PI * 2);
+      g.fill();
+
+      // Mouth (:3, cute blep when belly-up cuddling, or :o when munching!)
+      g.strokeStyle = '#5a3220';
+      g.lineWidth = 2.2;
+      if (mood === 'munch') {
+        const chew = Math.abs(Math.sin(tTime * 16));
+        g.fillStyle = '#e06b82';
+        g.beginPath();
+        g.ellipse(0, unit * 0.24, unit * 0.075, unit * (0.04 + chew * 0.045), 0, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+      } else {
+        if (isBellyUp || mood === 'cuddle') {
+          // Tiny adorable pink blep tongue peek (Photo #1!)
+          g.fillStyle = '#ff8da8';
+          g.beginPath();
+          g.ellipse(0, unit * 0.265, unit * 0.052, unit * 0.046, 0, 0, Math.PI);
+          g.fill();
+        }
+        g.beginPath();
+        g.arc(-unit * 0.072, unit * 0.2, unit * 0.072, 0.12 * Math.PI, 0.9 * Math.PI);
+        g.stroke();
+        g.beginPath();
+        g.arc(unit * 0.072, unit * 0.2, unit * 0.072, 0.1 * Math.PI, 0.88 * Math.PI);
+        g.stroke();
+      }
+
+      // Delicate long white whiskers + brow whiskers
+      g.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+      g.lineWidth = 1.85;
+      [-1, 1].forEach((dir) => {
+        g.beginPath();
+        g.moveTo(dir * unit * 0.34, unit * 0.12);
+        g.quadraticCurveTo(dir * unit * 0.58, unit * 0.08, dir * unit * 0.84, unit * 0.03);
+        g.moveTo(dir * unit * 0.35, unit * 0.19);
+        g.quadraticCurveTo(dir * unit * 0.6, unit * 0.2, dir * unit * 0.85, unit * 0.25);
+        g.moveTo(dir * unit * 0.24, -unit * 0.2);
+        g.lineTo(dir * unit * 0.44, -unit * 0.34);
+        g.stroke();
+      });
+    }
+
+    function drawWhitePawWithBeans(px, py, rx, ry, rot) {
+      g.save();
+      g.translate(px, py);
+      g.rotate(rot || 0);
+      g.fillStyle = '#fffcf7';
+      g.strokeStyle = '#9c6230';
+      g.lineWidth = 1.9;
+      g.beginPath();
+      g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      // Tiny baby-pink toe beans (Photo #1!)
+      g.fillStyle = '#f5a0b6';
+      g.beginPath();
+      g.arc(0, ry * 0.16, rx * 0.26, 0, Math.PI * 2);
+      g.arc(-rx * 0.36, -ry * 0.22, rx * 0.13, 0, Math.PI * 2);
+      g.arc(0, -ry * 0.32, rx * 0.13, 0, Math.PI * 2);
+      g.arc(rx * 0.36, -ry * 0.22, rx * 0.13, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+
+    function drawPlushTail(unit, tx, ty, wag) {
+      g.save();
+      g.translate(tx, ty);
+      g.rotate(wag);
+      // Fluffy bottle-brush honey-ginger tail transitioning to soft cream curl tip
+      const tailGrad = g.createLinearGradient(0, 0, unit * 0.55, -unit * 0.72);
+      tailGrad.addColorStop(0, '#dc9447');
+      tailGrad.addColorStop(0.65, '#efc181');
+      tailGrad.addColorStop(1, '#fff6e8');
+      g.strokeStyle = tailGrad;
+      g.lineWidth = unit * 0.31;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.quadraticCurveTo(unit * 0.62, -unit * 0.12, unit * 0.44, -unit * 0.72);
+      g.stroke();
+      // Soft plush puff tip
+      g.fillStyle = '#fff5e6';
+      g.beginPath();
+      g.arc(unit * 0.44, -unit * 0.72, unit * 0.165, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+
     function drawMotoMoto(dt) {
       tTime += dt;
 
-      // Spring-damper physics return
       if (!isPetting) {
         const k = 125;
         const d = 8.5;
@@ -382,8 +721,8 @@
       g.fillStyle = bg;
       g.fillRect(0, 0, w, h);
 
-      // Subtle warm sparkles in background
-      g.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      // Gentle ambient sparkles
+      g.fillStyle = 'rgba(255, 255, 255, 0.7)';
       for (let i = 0; i < 6; i++) {
         const px = ((i * 73 + 28) % (w - 30)) + 15;
         const py = 24 + (i % 3) * 26 + Math.sin(tTime * 1.4 + i) * 3;
@@ -392,263 +731,159 @@
         g.fill();
       }
 
-      const cx = w / 2;
-      const baseY = h * 0.78;
-      const unit = Math.min(w * 0.25, h * 0.34);
-      const isLoaf = mood === 'cuddle';
-      const breathe = Math.sin(tTime * (isLoaf ? 2.1 : 2.8)) * 0.024;
+      const cx = w / 2 - w * 0.04;
+      const baseY = h * 0.8;
+      const unit = Math.min(w * 0.24, h * 0.34);
+      const isBellyUp = mood === 'cuddle';
+      const breathe = Math.sin(tTime * (isBellyUp ? 2.0 : 2.7)) * 0.022;
 
-      // Blanket cushion
-      drawBlanket(cx, baseY, unit);
+      // Cozy red-and-white checkered blanket cushion
+      drawBlanket(w / 2, baseY, unit);
+
+      // Cute penguin plushie companion on the right side (Photo #1!)
+      drawPenguinPlush(w / 2 + unit * 1.18, baseY - unit * 0.34, unit * 0.92);
 
       // Soft shadow under Moto Moto
-      g.fillStyle = 'rgba(110, 40, 56, 0.22)';
+      g.fillStyle = 'rgba(110, 40, 56, 0.2)';
       g.beginPath();
-      g.ellipse(cx, baseY + unit * 0.04, unit * 0.96 * sx, unit * 0.18, 0, 0, Math.PI * 2);
+      g.ellipse(cx, baseY + unit * 0.03, unit * (isBellyUp ? 1.1 : 0.96) * sx, unit * 0.17, 0, 0, Math.PI * 2);
       g.fill();
 
-      // Cat body transform
+      // Main cat body transform
       g.save();
       g.translate(cx, baseY);
       g.rotate(tilt);
-      g.scale(sx * (1 + breathe * 0.6) * (isLoaf ? 1.06 : 1), sy * (1 - breathe) * (isLoaf ? 0.9 : 1));
+      g.scale(sx * (1 + breathe * 0.55), sy * (1 - breathe));
 
-      // Gently swishing fluffy ginger tail
-      const wag = Math.sin(tTime * (mood === 'happy' || mood === 'cuddle' ? 5.2 : 2.4)) * 0.28;
-      g.save();
-      g.translate(unit * 0.72, -unit * 0.22);
-      g.rotate(wag);
-      g.strokeStyle = '#e59240';
-      g.lineWidth = unit * 0.26;
-      g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(0, 0);
-      g.quadraticCurveTo(unit * 0.56, -unit * 0.15, unit * 0.44, -unit * 0.72);
-      g.stroke();
-      // White fluffy tail tip
-      g.strokeStyle = '#fff9f0';
-      g.lineWidth = unit * 0.22;
-      g.beginPath();
-      g.moveTo(unit * 0.47, -unit * 0.52);
-      g.lineTo(unit * 0.44, -unit * 0.72);
-      g.stroke();
-      g.restore();
+      const wag = Math.sin(tTime * (mood === 'happy' || isBellyUp ? 5.2 : 2.3)) * 0.26;
 
-      // Chubby fluffy orange torso
-      const bodyGrad = g.createRadialGradient(-unit * 0.18, -unit * 0.68, unit * 0.15, 0, -unit * 0.52, unit * 1.15);
-      bodyGrad.addColorStop(0, '#f8bf76');
-      bodyGrad.addColorStop(0.65, '#eb9948');
-      bodyGrad.addColorStop(1, '#d37b2c');
-      g.fillStyle = bodyGrad;
-      g.strokeStyle = '#9a5219';
-      g.lineWidth = 2.4;
-      g.beginPath();
-      g.ellipse(0, -unit * 0.48, unit * 0.9, unit * 0.56, 0, 0, Math.PI * 2);
-      g.fill();
-      g.stroke();
+      if (isBellyUp) {
+        /* ---------- BELLY-UP (PANZA ARRIBA) CUDDLE POSE (Photo #1!) ---------- */
+        drawPlushTail(unit, unit * 0.72, -unit * 0.24, wag * 0.65 + 0.18);
 
-      // Fluffy white belly patch
-      g.fillStyle = '#fffaf2';
-      g.beginPath();
-      g.ellipse(0, -unit * 0.34, unit * 0.55, unit * 0.34, 0, 0, Math.PI * 2);
-      g.fill();
-
-      // Ginger tabby stripes on sides
-      g.strokeStyle = 'rgba(176, 86, 18, 0.45)';
-      g.lineWidth = unit * 0.09;
-      g.lineCap = 'round';
-      [-1, 1].forEach((dir) => {
+        // Long fluffy horizontal lounging honey-cream body
+        const bGrad = g.createRadialGradient(-unit * 0.1, -unit * 0.58, unit * 0.12, 0, -unit * 0.42, unit * 1.2);
+        bGrad.addColorStop(0, '#fae0b4');
+        bGrad.addColorStop(0.65, '#ebb572');
+        bGrad.addColorStop(1, '#d38a40');
+        g.fillStyle = bGrad;
+        g.strokeStyle = '#8d5320';
+        g.lineWidth = 2.2;
         g.beginPath();
-        g.moveTo(dir * unit * 0.62, -unit * 0.62);
-        g.lineTo(dir * unit * 0.82, -unit * 0.56);
-        g.moveTo(dir * unit * 0.64, -unit * 0.42);
-        g.lineTo(dir * unit * 0.85, -unit * 0.39);
+        g.ellipse(unit * 0.1, -unit * 0.44, unit * 0.96, unit * 0.52, -0.05, 0, Math.PI * 2);
+        g.fill();
         g.stroke();
-      });
 
-      // Head group (sits slightly lower when loafing/cuddling)
-      const headY = -unit * (isLoaf ? 0.92 : 1.02);
-      g.save();
-      g.translate(0, headY);
+        // Warm honey-cream fluffy tummy
+        g.fillStyle = '#fae7c8';
+        g.beginPath();
+        g.ellipse(unit * 0.22, -unit * 0.42, unit * 0.62, unit * 0.36, 0, 0, Math.PI * 2);
+        g.fill();
 
-      // Cute twitchy ears
-      [-1, 1].forEach((dir) => {
-        const twitch = dir === 1 ? Math.sin(earTwitch * Math.PI * 3) * 0.14 : -Math.sin(earTwitch * Math.PI * 3) * 0.08;
+        // Snowy-white fluffy chest bib (Photo #1!)
+        g.fillStyle = '#fffcf7';
+        g.beginPath();
+        g.ellipse(-unit * 0.32, -unit * 0.52, unit * 0.48, unit * 0.35, -0.2, 0, Math.PI * 2);
+        g.fill();
+
+        // Curled white paws with tiny pink toe beans!
+        drawWhitePawWithBeans(-unit * 0.28, -unit * 0.88, unit * 0.17, unit * 0.13, -0.45);
+        drawWhitePawWithBeans(unit * 0.48, -unit * 0.18, unit * 0.18, unit * 0.14, 0.32);
+        drawWhitePawWithBeans(unit * 0.78, -unit * 0.34, unit * 0.18, unit * 0.14, -0.2);
+
+        // Tilted blissful head
         g.save();
-        g.translate(dir * unit * 0.46, -unit * 0.36);
-        g.rotate(dir * 0.22 + twitch);
-        g.fillStyle = '#eb9948';
-        g.strokeStyle = '#9a5219';
-        g.lineWidth = 2.3;
-        g.beginPath();
-        g.moveTo(-unit * 0.22, unit * 0.16);
-        g.lineTo(0, -unit * 0.38);
-        g.lineTo(unit * 0.24, unit * 0.16);
-        g.closePath();
-        g.fill();
-        g.stroke();
-        // Pink inner ear
-        g.fillStyle = '#ff9fb8';
-        g.beginPath();
-        g.moveTo(-unit * 0.11, unit * 0.08);
-        g.lineTo(0, -unit * 0.22);
-        g.lineTo(unit * 0.12, unit * 0.08);
-        g.closePath();
-        g.fill();
+        g.translate(-unit * 0.5, -unit * 0.82);
+        g.rotate(-0.22);
+        drawEar(-1, unit * 0.92, 0.04);
+        drawEar(1, unit * 0.92, -0.04);
+        g.scale(0.92, 0.92);
+        drawMotoFace(unit, true);
         g.restore();
-      });
-
-      // Round fluffy head
-      const headGrad = g.createRadialGradient(-unit * 0.15, -unit * 0.22, unit * 0.12, 0, 0, unit * 0.78);
-      headGrad.addColorStop(0, '#fac882');
-      headGrad.addColorStop(0.68, '#ec9c4a');
-      headGrad.addColorStop(1, '#d37b2c');
-      g.fillStyle = headGrad;
-      g.strokeStyle = '#9a5219';
-      g.lineWidth = 2.4;
-      g.beginPath();
-      g.ellipse(0, 0, unit * 0.68, unit * 0.56, 0, 0, Math.PI * 2);
-      g.fill();
-      g.stroke();
-
-      // Classic white Moto Moto chin & muzzle blaze
-      g.fillStyle = '#fffaf2';
-      g.beginPath();
-      g.ellipse(0, unit * 0.21, unit * 0.42, unit * 0.28, 0, 0, Math.PI * 2);
-      g.fill();
-      // Subtle nose bridge blaze
-      g.beginPath();
-      g.moveTo(-unit * 0.12, unit * 0.06);
-      g.quadraticCurveTo(0, -unit * 0.16, unit * 0.12, unit * 0.06);
-      g.closePath();
-      g.fill();
-
-      // Cute ginger tabby forehead "M" stripes
-      g.strokeStyle = 'rgba(176, 86, 18, 0.62)';
-      g.lineWidth = unit * 0.065;
-      g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(0, -unit * 0.45);
-      g.lineTo(0, -unit * 0.26);
-      g.moveTo(-unit * 0.18, -unit * 0.41);
-      g.lineTo(-unit * 0.12, -unit * 0.25);
-      g.moveTo(unit * 0.18, -unit * 0.41);
-      g.lineTo(unit * 0.12, -unit * 0.25);
-      g.stroke();
-
-      // Rosy blush cheeks
-      const cheekA = mood === 'happy' || mood === 'cuddle' ? 0.65 : 0.36;
-      g.fillStyle = `rgba(255, 118, 158, ${cheekA})`;
-      g.beginPath();
-      g.ellipse(-unit * 0.4, unit * 0.14, unit * 0.14, unit * 0.085, 0, 0, Math.PI * 2);
-      g.ellipse(unit * 0.4, unit * 0.14, unit * 0.14, unit * 0.085, 0, 0, Math.PI * 2);
-      g.fill();
-
-      // Eyes
-      g.strokeStyle = '#3c2115';
-      g.fillStyle = '#3c2115';
-      g.lineWidth = 3.1;
-      g.lineCap = 'round';
-
-      if (mood === 'happy') {
-        // Joyful ^ ^ arcs
-        g.beginPath();
-        g.arc(-unit * 0.24, unit * 0.01, unit * 0.095, Math.PI * 1.15, Math.PI * 1.85);
-        g.stroke();
-        g.beginPath();
-        g.arc(unit * 0.24, unit * 0.01, unit * 0.095, Math.PI * 1.15, Math.PI * 1.85);
-        g.stroke();
-      } else if (mood === 'cuddle') {
-        // Cozy closed purring eyes ˘ ˘
-        g.beginPath();
-        g.arc(-unit * 0.24, -unit * 0.04, unit * 0.095, Math.PI * 0.15, Math.PI * 0.85);
-        g.stroke();
-        g.beginPath();
-        g.arc(unit * 0.24, -unit * 0.04, unit * 0.095, Math.PI * 0.15, Math.PI * 0.85);
-        g.stroke();
-      } else if (isBlinking) {
-        g.beginPath();
-        g.moveTo(-unit * 0.32, -unit * 0.02);
-        g.lineTo(-unit * 0.16, -unit * 0.02);
-        g.moveTo(unit * 0.16, -unit * 0.02);
-        g.lineTo(unit * 0.32, -unit * 0.02);
-        g.stroke();
       } else {
-        // Big warm sparkling cat eyes
-        g.beginPath();
-        g.arc(-unit * 0.24, -unit * 0.02, unit * 0.09, 0, Math.PI * 2);
-        g.arc(unit * 0.24, -unit * 0.02, unit * 0.09, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = '#ffffff';
-        g.beginPath();
-        g.arc(-unit * 0.268, -unit * 0.052, unit * 0.034, 0, Math.PI * 2);
-        g.arc(unit * 0.212, -unit * 0.052, unit * 0.034, 0, Math.PI * 2);
-        g.fill();
-      }
+        /* ---------- FLUFFY SITTING POSE (Photo #2 & 03-moto-moto.jpg) ---------- */
+        drawPlushTail(unit, unit * 0.68, -unit * 0.22, wag);
 
-      // Baby-pink triangle nose
-      g.fillStyle = '#ff8ea9';
-      g.beginPath();
-      g.moveTo(-unit * 0.065, unit * 0.1);
-      g.lineTo(unit * 0.065, unit * 0.1);
-      g.lineTo(0, unit * 0.175);
-      g.closePath();
-      g.fill();
-
-      // Mouth (:3 or munching :o)
-      g.strokeStyle = '#5a2d1b';
-      g.lineWidth = 2.4;
-      if (mood === 'munch') {
-        const chew = Math.abs(Math.sin(tTime * 16));
-        g.fillStyle = '#e06b82';
+        // Plush honey-ginger fluffy torso with cheek/shoulder coat fullness
+        const bodyGrad = g.createRadialGradient(-unit * 0.18, -unit * 0.72, unit * 0.15, 0, -unit * 0.52, unit * 1.15);
+        bodyGrad.addColorStop(0, '#fae0b4');
+        bodyGrad.addColorStop(0.58, '#e8a257');
+        bodyGrad.addColorStop(1, '#c87c34');
+        g.fillStyle = bodyGrad;
+        g.strokeStyle = '#8d5320';
+        g.lineWidth = 2.2;
         g.beginPath();
-        g.ellipse(0, unit * 0.24, unit * 0.075, unit * (0.04 + chew * 0.045), 0, 0, Math.PI * 2);
+        g.ellipse(0, -unit * 0.48, unit * 0.88, unit * 0.56, 0, 0, Math.PI * 2);
         g.fill();
         g.stroke();
-      } else {
-        g.beginPath();
-        g.arc(-unit * 0.075, unit * 0.2, unit * 0.075, 0.12 * Math.PI, 0.9 * Math.PI);
-        g.stroke();
-        g.beginPath();
-        g.arc(unit * 0.075, unit * 0.2, unit * 0.075, 0.1 * Math.PI, 0.88 * Math.PI);
-        g.stroke();
-      }
 
-      // Delicate long white whiskers
-      g.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-      g.lineWidth = 1.9;
-      [-1, 1].forEach((dir) => {
-        g.beginPath();
-        g.moveTo(dir * unit * 0.34, unit * 0.12);
-        g.lineTo(dir * unit * 0.78, unit * 0.06);
-        g.moveTo(dir * unit * 0.34, unit * 0.19);
-        g.lineTo(dir * unit * 0.79, unit * 0.22);
-        g.stroke();
-      });
-
-      g.restore(); // end head
-
-      // Fluffy white front paws (tucked when cuddling!)
-      if (!isLoaf) {
-        g.fillStyle = '#fffaf2';
-        g.strokeStyle = '#9a5219';
-        g.lineWidth = 2.1;
+        // Soft tabby stripes on flanks
+        g.strokeStyle = 'rgba(168, 92, 24, 0.42)';
+        g.lineWidth = unit * 0.075;
+        g.lineCap = 'round';
         [-1, 1].forEach((dir) => {
           g.beginPath();
-          g.ellipse(dir * unit * 0.34, -unit * 0.04, unit * 0.22, unit * 0.14, 0, 0, Math.PI * 2);
+          g.moveTo(dir * unit * 0.58, -unit * 0.62);
+          g.lineTo(dir * unit * 0.79, -unit * 0.56);
+          g.moveTo(dir * unit * 0.61, -unit * 0.43);
+          g.lineTo(dir * unit * 0.82, -unit * 0.4);
+          g.stroke();
+        });
+
+        // Fluffy white chest bib (pechera blanca) + honey-cream lower tummy
+        g.fillStyle = '#fae8ca';
+        g.beginPath();
+        g.ellipse(0, -unit * 0.24, unit * 0.48, unit * 0.25, 0, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = '#fffcf7';
+        g.beginPath();
+        g.moveTo(-unit * 0.44, -unit * 0.72);
+        g.quadraticCurveTo(0, -unit * 0.14, unit * 0.44, -unit * 0.72);
+        g.closePath();
+        g.fill();
+
+        // Slim dark-blue collar peeking inside white ruff (Photo #2!)
+        g.strokeStyle = '#2b4764';
+        g.lineWidth = unit * 0.095;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.arc(0, -unit * 1.0, unit * 0.46, Math.PI * 0.22, Math.PI * 0.78);
+        g.stroke();
+        // Tiny silver collar tag
+        g.fillStyle = '#e2e8f0';
+        g.strokeStyle = '#64748b';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.arc(0, -unit * 0.52, unit * 0.065, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+
+        // Head
+        g.save();
+        g.translate(0, -unit * 1.02);
+        const tw = Math.sin(earTwitch * Math.PI * 3) * 0.12;
+        drawEar(-1, unit, -tw * 0.7);
+        drawEar(1, unit, tw);
+        drawMotoFace(unit, false);
+        g.restore();
+
+        // Snow-white front socks/paws
+        [-1, 1].forEach((dir) => {
+          g.fillStyle = '#fffcf7';
+          g.strokeStyle = '#9c6230';
+          g.lineWidth = 2;
+          g.beginPath();
+          g.ellipse(dir * unit * 0.34, -unit * 0.04, unit * 0.21, unit * 0.13, 0, 0, Math.PI * 2);
           g.fill();
           g.stroke();
-          // Tiny paw toes
-          g.strokeStyle = '#d9b9a0';
+          g.strokeStyle = '#dfc3ac';
           g.lineWidth = 1.4;
           g.beginPath();
           g.moveTo(dir * unit * 0.29, -unit * 0.02);
-          g.lineTo(dir * unit * 0.29, unit * 0.06);
+          g.lineTo(dir * unit * 0.29, unit * 0.055);
           g.moveTo(dir * unit * 0.39, -unit * 0.02);
-          g.lineTo(dir * unit * 0.39, unit * 0.06);
+          g.lineTo(dir * unit * 0.39, unit * 0.055);
           g.stroke();
-          g.strokeStyle = '#9a5219';
-          g.lineWidth = 2.1;
         });
       }
 
@@ -658,7 +893,7 @@
       if (fishTreat) {
         fishTreat.progress += dt * 1.9;
         const p = Math.min(1, fishTreat.progress);
-        const tx = w / 2;
+        const tx = cx;
         const ty = baseY - unit * 0.85;
         const fx = fishTreat.startX + (tx - fishTreat.startX) * p;
         const fy = fishTreat.startY + (ty - fishTreat.startY) * p - Math.sin(p * Math.PI) * 44;
