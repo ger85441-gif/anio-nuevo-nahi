@@ -255,6 +255,22 @@
       playFilteredNoise(3200, 1.6, 0.26, 0.025, 0.04, 'highpass');
     },
 
+    playCardSlap() {
+      playFilteredNoise(1400, 1.3, 0.065, 0.14);
+      playTone(150, 68, 0.075, 'sine', 0.14);
+    },
+
+    playCardFlip() {
+      playFilteredNoise(2200, 1.1, 0.11, 0.09);
+      playTone(320, 540, 0.09, 'triangle', 0.05);
+    },
+
+    playLoveReveal() {
+      [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
+        playTone(f, f * 1.005, 0.72, i % 2 === 0 ? 'sine' : 'triangle', 0.065, i * 0.065);
+      });
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
