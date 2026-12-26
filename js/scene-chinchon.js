@@ -3,16 +3,16 @@
 
   const CARD_META = {
     '1o':  { id: '1o',  num: 1,  suit: 'oro',    label: '1 de Oros' },
-    '2o':  { id: '2o',  num: 2,  suit: 'oro',    label: '2 de Oros' },
-    '3o':  { id: '3o',  num: 3,  suit: 'oro',    label: '3 de Oros' },
-    '4o':  { id: '4o',  num: 4,  suit: 'oro',    label: '4 de Oros' },
     '7o':  { id: '7o',  num: 7,  suit: 'oro',    label: '7 de Oros' },
-    '7e':  { id: '7e',  num: 7,  suit: 'espada', label: '7 de Espadas' },
+    '2c':  { id: '2c',  num: 2,  suit: 'copa',   label: '2 de Copas' },
+    '3c':  { id: '3c',  num: 3,  suit: 'copa',   label: '3 de Copas' },
+    '4c':  { id: '4c',  num: 4,  suit: 'copa',   label: '4 de Copas' },
+    '5c':  { id: '5c',  num: 5,  suit: 'copa',   label: '5 de Copas' },
     '7c':  { id: '7c',  num: 7,  suit: 'copa',   label: '7 de Copas' },
-    '10c': { id: '10c', num: 10, suit: 'copa',   label: '10 de Copas' },
+    '7e':  { id: '7e',  num: 7,  suit: 'espada', label: '7 de Espadas' },
     '5b':  { id: '5b',  num: 5,  suit: 'basto',  label: '5 de Bastos' },
     '7b':  { id: '7b',  num: 7,  suit: 'basto',  label: '7 de Bastos' },
-    '11b': { id: '11b', num: 11, suit: 'basto',  label: '11 de Bastos' }
+    '11b': { id: '11b', num: 11, suit: 'basto',  label: '11 de Bastos (Caballo)' }
   };
 
   /* -------------------------------------------------------------------
@@ -43,11 +43,9 @@
     const h = s * 0.42;
     return `
       <g>
-        <!-- Bowl -->
         <path d="M ${cx - w} ${cy - h * 0.9} L ${cx + w} ${cy - h * 0.9} C ${cx + w * 0.95} ${cy + h * 0.15}, ${cx + w * 0.25} ${cy + h * 0.35}, ${cx} ${cy + h * 0.35} C ${cx - w * 0.25} ${cy + h * 0.35}, ${cx - w * 0.95} ${cy + h * 0.15}, ${cx - w} ${cy - h * 0.9} Z"
               fill="#d9382e" stroke="#4a120d" stroke-width="1.15"/>
         <rect x="${cx - w}" y="${cy - h * 0.9}" width="${w * 2}" height="${h * 0.34}" rx="1.5" fill="#f3c44b" stroke="#5b3b06" stroke-width="0.9"/>
-        <!-- Stem & base -->
         <rect x="${cx - w * 0.18}" y="${cy + h * 0.3}" width="${w * 0.36}" height="${h * 0.62}" fill="#2f8f5b" stroke="#143b25" stroke-width="0.9"/>
         <path d="M ${cx - w * 0.72} ${cy + h * 1.15} Q ${cx} ${cy + h * 0.68}, ${cx + w * 0.72} ${cy + h * 1.15} Z"
               fill="#f3c44b" stroke="#5b3b06" stroke-width="1.05"/>
@@ -73,7 +71,6 @@
     const half = h / 2;
     return `
       <g${rot}>
-        <!-- Wooden knobby club -->
         <path d="M ${cx - h * 0.06} ${cy + half * 0.82} L ${cx - h * 0.14} ${cy - half * 0.65} C ${cx - h * 0.15} ${cy - half * 0.96}, ${cx + h * 0.15} ${cy - half * 0.96}, ${cx + h * 0.14} ${cy - half * 0.65} L ${cx + h * 0.06} ${cy + half * 0.82} Z"
               fill="#6a9e3b" stroke="#233b11" stroke-width="1.15" stroke-linejoin="round"/>
         <path d="M ${cx - h * 0.09} ${cy - half * 0.2} L ${cx + h * 0.09} ${cy - half * 0.2} M ${cx - h * 0.07} ${cy + half * 0.28} L ${cx + h * 0.07} ${cy + half * 0.28}"
@@ -93,12 +90,6 @@
             <circle cx="50" cy="70" r="14" fill="#fff3b0" stroke="#9e6d08" stroke-width="1.4"/>
             <text x="50" y="75" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#9a1b1b">AS</text>
           </g>`;
-      case '2o':
-        return renderOro(50, 46, 15) + renderOro(50, 94, 15);
-      case '3o':
-        return renderOro(50, 36, 13.5) + renderOro(50, 70, 13.5) + renderOro(50, 104, 13.5);
-      case '4o':
-        return renderOro(34, 44, 13) + renderOro(66, 44, 13) + renderOro(34, 96, 13) + renderOro(66, 96, 13);
       case '7o':
         return [
           renderOro(33, 34, 11),
@@ -109,15 +100,24 @@
           renderOro(33, 104, 11),
           renderOro(67, 104, 11)
         ].join('');
-      case '7e':
+      case '2c':
+        return renderCopa(50, 48, 22) + renderCopa(50, 92, 22);
+      case '3c':
+        return renderCopa(50, 38, 19) + renderCopa(50, 70, 19) + renderCopa(50, 102, 19);
+      case '4c':
         return [
-          renderSword(29, 39, 36, -6),
-          renderSword(50, 39, 36, 0),
-          renderSword(71, 39, 36, 6),
-          renderSword(50, 70, 28, 90),
-          renderSword(29, 101, 36, 186),
-          renderSword(50, 101, 36, 180),
-          renderSword(71, 101, 36, 174)
+          renderCopa(33, 46, 19),
+          renderCopa(67, 46, 19),
+          renderCopa(33, 96, 19),
+          renderCopa(67, 96, 19)
+        ].join('');
+      case '5c':
+        return [
+          renderCopa(33, 40, 18),
+          renderCopa(67, 40, 18),
+          renderCopa(50, 70, 18),
+          renderCopa(33, 102, 18),
+          renderCopa(67, 102, 18)
         ].join('');
       case '7c':
         return [
@@ -129,19 +129,16 @@
           renderCopa(33, 104, 17),
           renderCopa(67, 104, 17)
         ].join('');
-      case '10c':
-        // Stylized Sota de Copas
-        return `
-          <g>
-            ${renderCopa(34, 42, 18)}
-            <circle cx="62" cy="48" r="10" fill="#fde2c4" stroke="#4a120d" stroke-width="1.2"/>
-            <path d="M 52 44 C 52 34, 72 34, 72 44 Z" fill="#dc2626" stroke="#4a120d" stroke-width="1"/>
-            <path d="M 46 60 L 76 60 L 72 94 L 50 94 Z" fill="#1d4ed8" stroke="#1e293b" stroke-width="1.3"/>
-            <path d="M 52 60 L 70 60 L 67 84 L 55 84 Z" fill="#f3c44b"/>
-            <rect x="52" y="94" width="7" height="20" rx="2" fill="#dc2626"/>
-            <rect x="63" y="94" width="7" height="20" rx="2" fill="#dc2626"/>
-            <text x="50" y="122" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" fill="#4a120d">SOTA</text>
-          </g>`;
+      case '7e':
+        return [
+          renderSword(29, 39, 36, -6),
+          renderSword(50, 39, 36, 0),
+          renderSword(71, 39, 36, 6),
+          renderSword(50, 70, 28, 90),
+          renderSword(29, 101, 36, 186),
+          renderSword(50, 101, 36, 180),
+          renderSword(71, 101, 36, 174)
+        ].join('');
       case '5b':
         return [
           renderBasto(32, 40, 38, -8),
@@ -161,7 +158,6 @@
           renderBasto(71, 101, 36, 174)
         ].join('');
       case '11b':
-        // Stylized Caballo de Bastos
         return `
           <g>
             ${renderBasto(30, 46, 40, -14)}
@@ -238,9 +234,7 @@
             <img class="chin-avatar" src="images/avatar-gero.jpg" alt="Gero" />
             <div class="chin-opp-meta">
               <span class="chin-opp-name">Gero</span>
-              <div class="chin-opp-mini-hand" aria-hidden="true">
-                ${Array(7).fill('<span class="chin-mini-back"></span>').join('')}
-              </div>
+              <div class="chin-opp-mini-hand" id="chin-opp-mini-hand" aria-hidden="true"></div>
             </div>
           </div>
           <div class="chin-bubble" id="chin-gero-bubble" hidden></div>
@@ -252,22 +246,55 @@
           <div class="chin-turn-sub" id="chin-turn-sub">Robá una carta del Mazo para armar juego</div>
         </div>
 
-        <!-- Center Felt: MAZO & POZO -->
-        <div class="chin-felt">
-          <button type="button" class="chin-pile chin-deck-btn" id="chin-deck-btn" aria-label="Robar del Mazo">
-            <div class="chin-pile-stack">${cardBackSVG()}</div>
-            <span class="chin-pile-label">MAZO</span>
-          </button>
+        <!-- Center Green Felt Table (holds MAZO/POZO during play, then Gero's 7 flipping cards!) -->
+        <div class="chin-felt" id="chin-felt">
+          <div class="chin-felt-hearts" id="chin-felt-hearts" aria-hidden="true"></div>
 
-          <button type="button" class="chin-pile chin-pozo-btn" id="chin-pozo-btn" aria-label="Pozo de descarte">
-            <div class="chin-pile-stack" id="chin-pozo-card">${cardFrontSVG('5b')}</div>
-            <span class="chin-pile-label">POZO</span>
-          </button>
+          <!-- Active play view -->
+          <div class="chin-piles-view" id="chin-piles-view">
+            <button type="button" class="chin-pile chin-deck-btn" id="chin-deck-btn" aria-label="Robar del Mazo">
+              <div class="chin-pile-stack">${cardBackSVG()}</div>
+              <span class="chin-pile-label">MAZO</span>
+            </button>
+
+            <button type="button" class="chin-pile chin-pozo-btn" id="chin-pozo-btn" aria-label="Pozo de descarte">
+              <div class="chin-pile-stack" id="chin-pozo-card">${cardFrontSVG('5b')}</div>
+              <span class="chin-pile-label">POZO</span>
+            </button>
+          </div>
+
+          <!-- In-table 7-card 3D flip reveal (NO separate modal!) -->
+          <div class="chin-table-reveal" id="chin-table-reveal" hidden>
+            <div class="chin-reveal-table-tag">Cartas de Gero</div>
+            <div class="chin-letter-row" id="chin-letter-row">
+              ${LETTERS.map((ch, idx) => {
+                const extraGap = idx === 1 || idx === 4 ? ' has-word-gap' : '';
+                const isHeart = ch === '♡';
+                return `
+                  <div class="chin-lcard-wrap${extraGap}" data-lidx="${idx}">
+                    <div class="chin-lcard" id="chin-lcard-${idx}">
+                      <div class="chin-lface chin-lback">${cardBackSVG()}</div>
+                      <div class="chin-lface chin-lfront${isHeart ? ' is-heart-letter' : ''}">
+                        <span class="chin-lcorner tl">♥</span>
+                        <span class="chin-lchar">${ch}</span>
+                        <span class="chin-lcorner br">♥</span>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
         </div>
 
-        <!-- Cut & Win button (shown only on Turn 2 after drawing the winning 7) -->
+        <!-- Cut & Win button (shown when ready to cut with 1 de Oros) -->
         <div class="chin-cut-wrap" id="chin-cut-wrap" hidden>
-          <button type="button" class="primary-btn chin-cut-btn" id="chin-cut-btn">✂️ ¡CORTAR Y GANAR!</button>
+          <button type="button" class="primary-btn chin-cut-btn" id="chin-cut-btn">✂️ ¡CORTAR CON 1 DE OROS!</button>
+        </div>
+
+        <!-- End actions right below the felt (shown once all 7 cards flip!) -->
+        <div class="chin-end-actions" id="chin-end-actions" hidden>
+          <button type="button" class="primary-btn" id="chin-next-btn">Seguir →</button>
+          <button type="button" class="ghost-btn" id="chin-replay-btn">↻ Jugar otra vez</button>
         </div>
 
         <!-- Nahi's 2-row hand rack -->
@@ -284,87 +311,44 @@
           </div>
 
           <div class="chin-meld-group">
-            <span class="chin-group-tag" id="chin-tag-r2">Par de 7 · Sobran</span>
+            <span class="chin-group-tag" id="chin-tag-r2">Par de 7 · Para cortar</span>
             <div class="chin-row" id="chin-row-2"></div>
           </div>
         </div>
       </div>
     `;
 
+    const oppMiniEl = el.querySelector('#chin-opp-mini-hand');
     const bubbleEl = el.querySelector('#chin-gero-bubble');
     const bannerEl = el.querySelector('#chin-turn-banner');
     const titleEl = el.querySelector('#chin-turn-title');
     const subEl = el.querySelector('#chin-turn-sub');
+    const pilesViewEl = el.querySelector('#chin-piles-view');
     const deckBtn = el.querySelector('#chin-deck-btn');
     const pozoBtn = el.querySelector('#chin-pozo-btn');
     const pozoCardEl = el.querySelector('#chin-pozo-card');
+    const tableRevealEl = el.querySelector('#chin-table-reveal');
+    const feltHeartsEl = el.querySelector('#chin-felt-hearts');
     const cutWrapEl = el.querySelector('#chin-cut-wrap');
     const cutBtn = el.querySelector('#chin-cut-btn');
+    const endActionsEl = el.querySelector('#chin-end-actions');
+    const nextBtn = el.querySelector('#chin-next-btn');
+    const replayBtn = el.querySelector('#chin-replay-btn');
     const row1El = el.querySelector('#chin-row-1');
     const row2El = el.querySelector('#chin-row-2');
     const tag1El = el.querySelector('#chin-tag-r1');
     const tag2El = el.querySelector('#chin-tag-r2');
     const handScoreEl = el.querySelector('#chin-hand-score');
 
-    // 7-Card 3D Reveal Overlay (mounted on document.body to avoid .scene transform clipping)
-    const overlayEl = document.createElement('div');
-    overlayEl.id = 'chin-reveal-overlay';
-    overlayEl.className = 'chin-reveal-overlay';
-    overlayEl.hidden = true;
-    overlayEl.innerHTML = `
-      <div class="chin-hearts-layer" id="chin-hearts-layer" aria-hidden="true"></div>
-      <div class="chin-reveal-stage">
-        <div class="chin-reveal-header">
-          <img class="chin-reveal-avatar" src="images/avatar-gero.jpg" alt="Gero" />
-          <div class="chin-reveal-quote" id="chin-reveal-quote"></div>
-        </div>
-
-        <div class="chin-letter-row" id="chin-letter-row">
-          ${LETTERS.map((ch, idx) => {
-            const extraGap = idx === 1 || idx === 4 ? ' has-word-gap' : '';
-            const isHeart = ch === '♡';
-            return `
-              <div class="chin-lcard-wrap${extraGap}" data-lidx="${idx}">
-                <div class="chin-lcard" id="chin-lcard-${idx}">
-                  <div class="chin-lface chin-lback">${cardBackSVG()}</div>
-                  <div class="chin-lface chin-lfront${isHeart ? ' is-heart-letter' : ''}">
-                    <span class="chin-lcorner tl">♥</span>
-                    <span class="chin-lchar">${ch}</span>
-                    <span class="chin-lcorner br">♥</span>
-                  </div>
-                </div>
-              </div>`;
-          }).join('')}
-        </div>
-
-        <div class="chin-reveal-actions" id="chin-reveal-actions">
-          <button type="button" class="primary-btn" id="chin-next-btn">Seguir →</button>
-          <button type="button" class="ghost-btn" id="chin-replay-btn">↻ Jugar otra vez</button>
-        </div>
-      </div>
-    `;
-    overlayEl.querySelector('#chin-reveal-quote').textContent = `"${GERO_LINE}"`;
-    overlayEl.querySelector('#chin-next-btn').addEventListener('click', () => {
-      if (window.SFX) window.SFX.playTap();
-      overlayEl.hidden = true;
-      ctx.unlockAndGo(10);
-    });
-    overlayEl.querySelector('#chin-replay-btn').addEventListener('click', () => {
-      if (window.SFX) window.SFX.playTap();
-      resetGame();
-    });
-
-    const heartsLayerEl = overlayEl.querySelector('#chin-hearts-layer');
-    const revealActionsEl = overlayEl.querySelector('#chin-reveal-actions');
-
     // State
     let mounted = false;
     let timers = [];
     let isBusy = false;
     let phase = 't1_draw'; // t1_draw | t1_discard | gero_turn | t2_draw | t2_cut | won | reveal
-    let runCards = ['1o', '2o', '3o'];
-    let setCards = ['7e', '7c'];
-    let looseCards = ['10c', '11b'];
+    let runCards = ['2c', '3c', '4c'];
+    let setCards = ['7e', '7b'];
+    let cutCard = '1o'; // Kept to legally cut with 1 de Oros!
+    let junkCard = '11b'; // Caballo de Bastos (discarded on Turn 1)
     let pozoCard = '5b';
     let pozoFaceDown = false;
 
@@ -380,6 +364,10 @@
     function clearTimers() {
       timers.forEach((id) => clearTimeout(id));
       timers = [];
+    }
+
+    function setOppMiniCount(n) {
+      oppMiniEl.innerHTML = Array(n).fill('<span class="chin-mini-back"></span>').join('');
     }
 
     function setBanner(who, subText, customTitle) {
@@ -415,16 +403,26 @@
     function makeCardBtn(cid, group) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      const isLoose = group === 'loose';
       const isWon = phase === 'won' || phase === 'reveal';
-      const canDiscardLoose = isLoose && !isBusy && (phase === 't1_discard' || phase === 't2_cut');
+      const isJunk = group === 'junk';
+      const isCut = group === 'cut';
+      const showDiscardTag = isJunk && !isBusy && phase === 't1_discard';
+      const showKeepTag = isCut && !isBusy && (phase === 't1_draw' || phase === 't1_discard' || phase === 'gero_turn' || phase === 't2_draw');
+      const showCutTag = isCut && !isBusy && phase === 't2_cut';
+
       btn.className = 'chin-card-btn'
         + (isWon ? ' is-won-meld' : group === 'run' || (group === 'set' && setCards.length === 3) ? ' is-meld' : '')
-        + (canDiscardLoose ? ' is-discardable' : '');
+        + (showDiscardTag ? ' is-discardable' : '')
+        + (showCutTag ? ' is-cut-ready' : '');
       btn.setAttribute('data-card', cid);
       btn.setAttribute('aria-label', CARD_META[cid].label);
-      btn.innerHTML = cardFrontSVG(cid)
-        + (canDiscardLoose ? '<span class="chin-drop-tag">Tirar</span>' : '');
+
+      let badge = '';
+      if (showDiscardTag) badge = '<span class="chin-drop-tag">Tirar</span>';
+      else if (showCutTag) badge = '<span class="chin-cut-badge">Cortar</span>';
+      else if (showKeepTag) badge = '<span class="chin-keep-badge">1 de Oros</span>';
+
+      btn.innerHTML = cardFrontSVG(cid) + badge;
       btn.addEventListener('click', () => onTapHandCard(cid, group, btn));
       return btn;
     }
@@ -435,18 +433,19 @@
 
       runCards.forEach((cid) => row1El.appendChild(makeCardBtn(cid, 'run')));
       setCards.forEach((cid) => row2El.appendChild(makeCardBtn(cid, 'set')));
-      looseCards.forEach((cid) => row2El.appendChild(makeCardBtn(cid, 'loose')));
+      if (cutCard) row2El.appendChild(makeCardBtn(cutCard, 'cut'));
+      if (junkCard) row2El.appendChild(makeCardBtn(junkCard, 'junk'));
 
       tag1El.textContent = runCards.length === 4 ? 'Escalera de 4 ✓' : 'Escalera ✓';
       tag1El.classList.toggle('is-complete', runCards.length >= 3);
 
       if (setCards.length === 3) {
-        tag2El.textContent = looseCards.length === 0 ? 'Pierna de 7 ✓ (0 pts!)' : 'Pierna de 7 ✓ · Tirar sobra';
+        tag2El.textContent = cutCard ? 'Pierna de 7 ✓ · Cortar con 1 de Oros' : 'Pierna de 7 ✓';
         tag2El.classList.add('is-complete');
-        handScoreEl.textContent = '0 pts ✓';
+        handScoreEl.textContent = '1 pt · ¡Cortás!';
         handScoreEl.classList.add('is-zero');
       } else {
-        tag2El.textContent = 'Par de 7 · Sobran';
+        tag2El.textContent = 'Par de 7 · Guardar 1 de Oros';
         tag2El.classList.remove('is-complete');
         handScoreEl.textContent = 'Chinchón';
         handScoreEl.classList.remove('is-zero');
@@ -468,19 +467,19 @@
       if (isBusy) return;
       if (phase === 't1_draw') {
         if (window.SFX) window.SFX.playCardSlap();
-        runCards.push('4o');
+        runCards.push('5c');
         phase = 't1_discard';
         hideGeroBubble();
-        setBanner('nahi', '¡Genial! Ahora descartá una carta que te sobre (10 o 11)');
+        setBanner('nahi', '¡Bien! Ahora tirá el Caballo (11) y guardate el 1 de Oros');
         renderHand();
         return;
       }
       if (phase === 't2_draw') {
         if (window.SFX) window.SFX.playCardSlap();
-        setCards.push('7b');
+        setCards.push('7c');
         phase = 't2_cut';
         hideGeroBubble();
-        setBanner('nahi', '¡Armaste todo (0 puntos)! Tocá ¡CORTAR Y GANAR!');
+        setBanner('nahi', '¡Pierna de 7 armada! Cortá con tu 1 de Oros ✂️');
         renderHand();
         return;
       }
@@ -499,10 +498,10 @@
       if (phase === 't2_draw') {
         if (window.SFX) window.SFX.playCardSlap();
         setCards.push(pozoCard); // 7o
-        pozoCard = '5b';
+        pozoCard = '11b';
         phase = 't2_cut';
         hideGeroBubble();
-        setBanner('nahi', '¡Armaste todo (0 puntos)! Tocá ¡CORTAR Y GANAR!');
+        setBanner('nahi', '¡Pierna de 7 armada! Cortá con tu 1 de Oros ✂️');
         renderHand();
         return;
       }
@@ -522,16 +521,22 @@
         return;
       }
 
-      if (group !== 'loose') {
-        if (window.SFX) window.SFX.playTap();
-        nudgeEl(btn);
-        showGeroBubble('¡Epa! Esa te sirve para armar juego, tirá una de las que sobran 😉');
-        return;
-      }
-
       if (phase === 't1_discard') {
+        if (group === 'cut') {
+          if (window.SFX) window.SFX.playTap();
+          nudgeEl(btn);
+          showGeroBubble('¡Guardate el 1 de Oros para cortar! Tirá el Caballo que suma mucho 😉');
+          return;
+        }
+        if (group !== 'junk') {
+          if (window.SFX) window.SFX.playTap();
+          nudgeEl(btn);
+          showGeroBubble('¡Epa! Esa te sirve para armar juego, tirá el Caballo 😉');
+          return;
+        }
+        // Discard 11b (Caballo de Bastos) legally!
         if (window.SFX) window.SFX.playCardSlap();
-        looseCards = looseCards.filter((c) => c !== cid);
+        junkCard = null;
         pozoCard = cid;
         pozoFaceDown = false;
         phase = 'gero_turn';
@@ -540,13 +545,12 @@
         setBanner('gero', 'Gero está robando del Mazo…');
         renderHand();
 
-        // Unhurried Gero turn: draws nothing good, throws 7o to Pozo!
         after(850, () => {
           nudgeEl(deckBtn);
           if (window.SFX) window.SFX.playCardSlap();
           showGeroBubble('Mmm… no me sale nada che 😅');
         });
-        after(1800, () => {
+        after(1850, () => {
           pozoCard = '7o';
           pozoFaceDown = false;
           if (window.SFX) window.SFX.playCardSlap();
@@ -560,87 +564,108 @@
       }
 
       if (phase === 't2_cut') {
-        executeCutAndWin();
+        if (group === 'cut') {
+          executeCutAndReveal();
+        } else {
+          if (window.SFX) window.SFX.playTap();
+          nudgeEl(btn);
+          showGeroBubble('¡Cortá con el 1 de Oros! Tocá el botón o el As de Oros 😉');
+        }
       }
     }
 
     cutBtn.addEventListener('click', () => {
       if (isBusy || phase !== 't2_cut') return;
-      executeCutAndWin();
+      executeCutAndReveal();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (window.SFX) window.SFX.playTap();
+      ctx.unlockAndGo(10);
+    });
+
+    replayBtn.addEventListener('click', () => {
+      if (window.SFX) window.SFX.playTap();
+      resetGame();
     });
 
     /* ---------------------------------------------------------------
-       WIN + GERO'S 7 LETTER CARDS (T - E - A - M - O - ♡ - !)
+       WIN + IN-TABLE 7-CARD FLIP REVEAL (T - E - A - M - O - ♡ - !)
+       All flipped directly on the green felt — NO separate modal!
     --------------------------------------------------------------- */
-    function spawnHearts() {
-      heartsLayerEl.innerHTML = '';
+    function spawnFeltHearts() {
+      feltHeartsEl.innerHTML = '';
       const emojis = ['💖', '💗', '💕', '❤️', '✨'];
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 16; i++) {
         const s = document.createElement('span');
         s.className = 'truco-heart-burst';
         s.textContent = emojis[i % emojis.length];
-        const ang = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.35;
-        const dist = 110 + Math.random() * 120;
+        const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
+        const dist = 90 + Math.random() * 105;
         s.style.setProperty('--tx', `${Math.round(Math.cos(ang) * dist)}px`);
-        s.style.setProperty('--ty', `${Math.round(Math.sin(ang) * dist - 16)}px`);
+        s.style.setProperty('--ty', `${Math.round(Math.sin(ang) * dist - 14)}px`);
         s.style.animationDelay = `${(Math.random() * 0.25).toFixed(2)}s`;
-        heartsLayerEl.appendChild(s);
+        feltHeartsEl.appendChild(s);
       }
     }
 
-    function executeCutAndWin() {
+    function executeCutAndReveal() {
       isBusy = true;
       phase = 'won';
-      if (looseCards.length > 0) {
-        pozoCard = looseCards.pop();
-      }
+      // Cut legally with 1 de Oros!
+      cutCard = null;
+      pozoCard = '1o';
       pozoFaceDown = true;
       if (window.SFX) {
         window.SFX.playCardSlap();
         window.SFX.playUnlockChime();
       }
-      setBanner('win', '¡Ganaste el Chinchón con 0 puntos!', '🏆 ¡NAHI CORTÓ!');
+      setBanner('win', '¡Cortaste legalmente con el 1 de Oros!', '🏆 ¡NAHI GANÓ!');
       renderHand();
 
-      after(1000, () => {
+      // Step 1: Gero says the exact line right above the table
+      after(950, () => {
         showGeroBubble(GERO_LINE, true);
       });
 
-      after(2250, () => {
+      // Step 2: Lay Gero's 7 cards face-down directly on the green felt
+      after(1950, () => {
         phase = 'reveal';
-        isBusy = false;
-        openLetterReveal();
-      });
-    }
+        pilesViewEl.hidden = true;
+        tableRevealEl.hidden = false;
+        tableRevealEl.classList.remove('is-dealt');
+        void tableRevealEl.offsetWidth;
+        tableRevealEl.classList.add('is-dealt');
+        setOppMiniCount(0);
+        if (window.SFX) window.SFX.playCardSlap();
 
-    function openLetterReveal() {
-      for (let i = 0; i < 7; i++) {
-        const c = overlayEl.querySelector(`#chin-lcard-${i}`);
-        if (c) c.classList.remove('is-flipped');
-      }
-      revealActionsEl.classList.remove('is-visible');
-      heartsLayerEl.innerHTML = '';
-      overlayEl.hidden = false;
+        for (let i = 0; i < 7; i++) {
+          const c = el.querySelector(`#chin-lcard-${i}`);
+          if (c) c.classList.remove('is-flipped');
+        }
 
-      // Flip each of the 7 cards in 3D one by one: T - E - A - M - O - ♡ - !
-      LETTERS.forEach((_, idx) => {
-        after(360 + idx * 250, () => {
-          const c = overlayEl.querySelector(`#chin-lcard-${idx}`);
-          if (c) c.classList.add('is-flipped');
-          if (window.SFX) {
-            window.SFX.playCardFlip();
-            window.SFX.playGrapePop(idx + 2);
-          }
+        // Step 3: Flip each card 180° in 3D right on the table one by one!
+        LETTERS.forEach((_, idx) => {
+          after(380 + idx * 320, () => {
+            const c = el.querySelector(`#chin-lcard-${idx}`);
+            if (c) c.classList.add('is-flipped');
+            if (window.SFX) {
+              window.SFX.playCardFlip();
+              window.SFX.playGrapePop(idx + 2);
+            }
+          });
         });
-      });
 
-      const allFlippedAt = 360 + LETTERS.length * 250 + 260;
-      after(allFlippedAt, () => {
-        spawnHearts();
-        if (window.SFX) window.SFX.playLoveReveal();
-      });
-      after(allFlippedAt + 420, () => {
-        revealActionsEl.classList.add('is-visible');
+        const allFlippedAt = 380 + LETTERS.length * 320 + 260;
+        after(allFlippedAt, () => {
+          spawnFeltHearts();
+          if (window.SFX) window.SFX.playLoveReveal();
+          endActionsEl.hidden = false;
+          endActionsEl.classList.remove('is-visible');
+          void endActionsEl.offsetWidth;
+          endActionsEl.classList.add('is-visible');
+          isBusy = false;
+        });
       });
     }
 
@@ -651,14 +676,24 @@
       clearTimers();
       isBusy = false;
       phase = 't1_draw';
-      runCards = ['1o', '2o', '3o'];
-      setCards = ['7e', '7c'];
-      looseCards = ['10c', '11b'];
+      runCards = ['2c', '3c', '4c'];
+      setCards = ['7e', '7b'];
+      cutCard = '1o';
+      junkCard = '11b';
       pozoCard = '5b';
       pozoFaceDown = false;
-      overlayEl.hidden = true;
-      heartsLayerEl.innerHTML = '';
-      revealActionsEl.classList.remove('is-visible');
+
+      pilesViewEl.hidden = false;
+      tableRevealEl.hidden = true;
+      tableRevealEl.classList.remove('is-dealt');
+      feltHeartsEl.innerHTML = '';
+      endActionsEl.hidden = true;
+      endActionsEl.classList.remove('is-visible');
+      for (let i = 0; i < 7; i++) {
+        const c = el.querySelector(`#chin-lcard-${i}`);
+        if (c) c.classList.remove('is-flipped');
+      }
+      setOppMiniCount(7);
       hideGeroBubble();
       setBanner('nahi', 'Robá una carta del Mazo para armar juego');
       renderHand();
@@ -667,18 +702,11 @@
     return {
       mount() {
         mounted = true;
-        if (!overlayEl.parentNode) {
-          document.body.appendChild(overlayEl);
-        }
         resetGame();
       },
       unmount() {
         mounted = false;
         clearTimers();
-        overlayEl.hidden = true;
-        if (overlayEl.parentNode) {
-          overlayEl.parentNode.removeChild(overlayEl);
-        }
       }
     };
   }
