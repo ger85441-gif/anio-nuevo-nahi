@@ -468,62 +468,113 @@
       g.restore();
     }
 
-    function drawMotoFace(unit, isBellyUp) {
-      // Fluffy cheek ruffs
-      g.fillStyle = '#f1b56e';
-      [-1, 1].forEach((dir) => {
-        g.beginPath();
-        g.ellipse(dir * unit * 0.56, unit * 0.12, unit * 0.22, unit * 0.16, dir * 0.22, 0, Math.PI * 2);
-        g.fill();
-      });
-
-      // Soft round honey-ginger head
-      const headGrad = g.createRadialGradient(-unit * 0.15, -unit * 0.22, unit * 0.12, 0, 0, unit * 0.78);
-      headGrad.addColorStop(0, '#fae0b4');
-      headGrad.addColorStop(0.58, '#e8a257');
-      headGrad.addColorStop(1, '#c87c34');
-      g.fillStyle = headGrad;
-      g.strokeStyle = '#8d5320';
-      g.lineWidth = 2.2;
+    function drawFluffyChestMane(cx, cy, s) {
+      g.save();
+      g.translate(cx, cy);
+      g.fillStyle = '#fffcf7';
+      g.strokeStyle = '#d8b798';
+      g.lineWidth = 1.6;
       g.beginPath();
-      g.ellipse(0, 0, unit * 0.67, unit * 0.54, 0, 0, Math.PI * 2);
+      // Wide scalloped snow-white lion-mane chest ruff (both front-view photos!)
+      g.moveTo(-s * 0.56, -s * 0.24);
+      g.quadraticCurveTo(-s * 0.66, s * 0.02, -s * 0.46, s * 0.16);
+      g.quadraticCurveTo(-s * 0.36, s * 0.34, -s * 0.2, s * 0.26);
+      g.quadraticCurveTo(-s * 0.08, s * 0.42, 0, s * 0.35);
+      g.quadraticCurveTo(s * 0.1, s * 0.42, s * 0.22, s * 0.26);
+      g.quadraticCurveTo(s * 0.38, s * 0.34, s * 0.48, s * 0.16);
+      g.quadraticCurveTo(s * 0.68, s * 0.02, s * 0.56, -s * 0.24);
+      g.quadraticCurveTo(0, -s * 0.12, -s * 0.56, -s * 0.24);
+      g.closePath();
       g.fill();
       g.stroke();
 
-      // White fluffy muzzle + signature white vertical nose blaze (Photo #2!)
+      // Subtle feathered chest fur strokes
+      g.strokeStyle = 'rgba(205, 174, 144, 0.42)';
+      g.lineWidth = 1.4;
+      g.lineCap = 'round';
+      [-0.28, -0.1, 0.1, 0.28].forEach((x) => {
+        g.beginPath();
+        g.moveTo(x * s, -s * 0.02);
+        g.quadraticCurveTo(x * 1.1 * s, s * 0.14, x * 0.9 * s, s * 0.24);
+        g.stroke();
+      });
+      g.restore();
+    }
+
+    function drawMotoFace(unit, isBellyUp) {
+      // Wider, feathered golden-ginger cheek ruffs framing face (front-view photos!)
+      g.fillStyle = '#eaab60';
+      g.strokeStyle = '#9a5820';
+      g.lineWidth = 1.4;
+      [-1, 1].forEach((dir) => {
+        g.beginPath();
+        g.moveTo(dir * unit * 0.46, -unit * 0.08);
+        g.quadraticCurveTo(dir * unit * 0.84, unit * 0.0, dir * unit * 0.72, unit * 0.14);
+        g.quadraticCurveTo(dir * unit * 0.86, unit * 0.24, dir * unit * 0.62, unit * 0.3);
+        g.quadraticCurveTo(dir * unit * 0.48, unit * 0.36, dir * unit * 0.36, unit * 0.22);
+        g.closePath();
+        g.fill();
+        g.stroke();
+      });
+
+      // Soft round golden-ginger head
+      const headGrad = g.createRadialGradient(-unit * 0.15, -unit * 0.24, unit * 0.12, 0, 0, unit * 0.78);
+      headGrad.addColorStop(0, '#f5c784');
+      headGrad.addColorStop(0.56, '#df9143');
+      headGrad.addColorStop(1, '#ba6d24');
+      g.fillStyle = headGrad;
+      g.strokeStyle = '#824718';
+      g.lineWidth = 2.2;
+      g.beginPath();
+      g.ellipse(0, 0, unit * 0.66, unit * 0.54, 0, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+
+      // White fluffy muzzle + SLIM vertical white nose blaze strictly between eyes (front-view photos!)
       g.fillStyle = '#fffcf7';
       g.beginPath();
-      g.ellipse(0, unit * 0.22, unit * 0.39, unit * 0.26, 0, 0, Math.PI * 2);
+      g.ellipse(0, unit * 0.23, unit * 0.34, unit * 0.23, 0, 0, Math.PI * 2);
       g.fill();
       g.beginPath();
-      g.moveTo(-unit * 0.16, unit * 0.12);
-      g.quadraticCurveTo(-unit * 0.09, -unit * 0.18, 0, -unit * 0.24);
-      g.quadraticCurveTo(unit * 0.09, -unit * 0.18, unit * 0.16, unit * 0.12);
+      g.moveTo(-unit * 0.1, unit * 0.13);
+      g.quadraticCurveTo(-unit * 0.06, -unit * 0.14, 0, -unit * 0.22);
+      g.quadraticCurveTo(unit * 0.06, -unit * 0.14, unit * 0.1, unit * 0.13);
       g.closePath();
       g.fill();
 
-      // Delicate honey-ginger tabby forehead "M" stripes
-      g.strokeStyle = 'rgba(168, 92, 24, 0.58)';
-      g.lineWidth = unit * 0.058;
+      // Pale cream inner whisker pad highlights under cheeks
+      g.fillStyle = 'rgba(255, 244, 226, 0.55)';
+      g.beginPath();
+      g.ellipse(-unit * 0.28, unit * 0.18, unit * 0.16, unit * 0.09, -0.15, 0, Math.PI * 2);
+      g.ellipse(unit * 0.28, unit * 0.18, unit * 0.16, unit * 0.09, 0.15, 0, Math.PI * 2);
+      g.fill();
+
+      // 5 fine, delicate honey-ginger tabby forehead stripes (classic M lines from Photo #1)
+      g.strokeStyle = 'rgba(148, 72, 16, 0.64)';
+      g.lineWidth = unit * 0.038;
       g.lineCap = 'round';
       g.beginPath();
-      g.moveTo(0, -unit * 0.44);
-      g.lineTo(0, -unit * 0.29);
-      g.moveTo(-unit * 0.2, -unit * 0.39);
-      g.lineTo(-unit * 0.14, -unit * 0.22);
-      g.moveTo(unit * 0.2, -unit * 0.39);
-      g.lineTo(unit * 0.14, -unit * 0.22);
+      g.moveTo(0, -unit * 0.45);
+      g.lineTo(0, -unit * 0.27);
+      g.moveTo(-unit * 0.12, -unit * 0.43);
+      g.quadraticCurveTo(-unit * 0.1, -unit * 0.33, -unit * 0.08, -unit * 0.22);
+      g.moveTo(unit * 0.12, -unit * 0.43);
+      g.quadraticCurveTo(unit * 0.1, -unit * 0.33, unit * 0.08, -unit * 0.22);
+      g.moveTo(-unit * 0.24, -unit * 0.37);
+      g.quadraticCurveTo(-unit * 0.22, -unit * 0.28, -unit * 0.17, -unit * 0.2);
+      g.moveTo(unit * 0.24, -unit * 0.37);
+      g.quadraticCurveTo(unit * 0.22, -unit * 0.28, unit * 0.17, -unit * 0.2);
       g.stroke();
 
       // Soft warm blush cheeks
-      const cheekA = mood === 'happy' || mood === 'cuddle' ? 0.56 : 0.28;
+      const cheekA = mood === 'happy' || mood === 'cuddle' ? 0.52 : 0.24;
       g.fillStyle = `rgba(255, 130, 165, ${cheekA})`;
       g.beginPath();
-      g.ellipse(-unit * 0.38, unit * 0.15, unit * 0.13, unit * 0.075, 0, 0, Math.PI * 2);
-      g.ellipse(unit * 0.38, unit * 0.15, unit * 0.13, unit * 0.075, 0, 0, Math.PI * 2);
+      g.ellipse(-unit * 0.38, unit * 0.17, unit * 0.12, unit * 0.068, 0, 0, Math.PI * 2);
+      g.ellipse(unit * 0.38, unit * 0.17, unit * 0.12, unit * 0.068, 0, 0, Math.PI * 2);
       g.fill();
 
-      // Eyes (Warm hazel-olive/golden-amber real Moto Moto eyes when idle!)
+      // Eyes: Soulful almond-shaped dark amber-hazel eyes with larger pupils (both front-view photos!)
       g.lineCap = 'round';
       if (mood === 'happy') {
         g.strokeStyle = '#3b2416';
@@ -554,75 +605,91 @@
         g.stroke();
       } else {
         [-1, 1].forEach((dir) => {
-          const ex = dir * unit * 0.24;
-          const ey = -unit * 0.025;
-          // Hazel-olive iris gradient (Photo #2)
-          const iris = g.createRadialGradient(ex, ey, unit * 0.02, ex, ey, unit * 0.115);
-          iris.addColorStop(0, '#c8c26d');
-          iris.addColorStop(0.7, '#8f8b4d');
-          iris.addColorStop(1, '#585228');
-          g.fillStyle = iris;
-          g.strokeStyle = '#2d1c12';
-          g.lineWidth = 1.8;
+          const ex = dir * unit * 0.235;
+          const ey = -unit * 0.03;
+          g.save();
+          g.translate(ex, ey);
+          g.rotate(dir * 0.1);
+          // Warm dark lash rim around almond eye
+          g.fillStyle = '#2d1b10';
           g.beginPath();
-          g.arc(ex, ey, unit * 0.105, 0, Math.PI * 2);
+          g.ellipse(0, 0, unit * 0.118, unit * 0.098, 0, 0, Math.PI * 2);
           g.fill();
-          g.stroke();
-          // Crisp dark oval pupil
-          g.fillStyle = '#1b1410';
+          // Rich dark amber-hazel iris
+          const iris = g.createRadialGradient(0, 0, unit * 0.02, 0, 0, unit * 0.1);
+          iris.addColorStop(0, '#c49e52');
+          iris.addColorStop(0.68, '#947134');
+          iris.addColorStop(1, '#4f3818');
+          g.fillStyle = iris;
           g.beginPath();
-          g.ellipse(ex, ey, unit * 0.056, unit * 0.072, 0, 0, Math.PI * 2);
+          g.ellipse(0, 0, unit * 0.102, unit * 0.086, 0, 0, Math.PI * 2);
+          g.fill();
+          // Larger soulful dark pupil
+          g.fillStyle = '#150f0c';
+          g.beginPath();
+          g.ellipse(0, 0, unit * 0.068, unit * 0.072, 0, 0, Math.PI * 2);
           g.fill();
           // Twin bright catchlights
           g.fillStyle = '#ffffff';
           g.beginPath();
-          g.arc(ex - unit * 0.032, ey - unit * 0.038, unit * 0.03, 0, Math.PI * 2);
-          g.arc(ex + unit * 0.026, ey + unit * 0.028, unit * 0.015, 0, Math.PI * 2);
+          g.arc(-unit * 0.034, -unit * 0.032, unit * 0.03, 0, Math.PI * 2);
+          g.arc(unit * 0.028, unit * 0.026, unit * 0.015, 0, Math.PI * 2);
           g.fill();
+          g.restore();
         });
       }
 
       // Baby-pink nose
-      g.fillStyle = '#f28fa8';
-      g.strokeStyle = '#b95c75';
+      g.fillStyle = '#f08ea5';
+      g.strokeStyle = '#aa5069';
       g.lineWidth = 1;
       g.beginPath();
-      g.moveTo(-unit * 0.068, unit * 0.1);
-      g.quadraticCurveTo(0, unit * 0.08, unit * 0.068, unit * 0.1);
-      g.lineTo(0, unit * 0.18);
+      g.moveTo(-unit * 0.072, unit * 0.1);
+      g.quadraticCurveTo(0, unit * 0.08, unit * 0.072, unit * 0.1);
+      g.lineTo(0, unit * 0.185);
       g.closePath();
       g.fill();
       g.stroke();
 
-      // SIGNATURE tiny dark freckle/spot on Moto Moto's nose bridge (Photo #2!)
-      g.fillStyle = '#3d2822';
-      g.beginPath();
-      g.ellipse(unit * 0.055, unit * 0.07, unit * 0.022, unit * 0.016, 0.25, 0, Math.PI * 2);
-      g.fill();
+      // SIGNATURE cluster of dark-brown lentigo freckles around Moto Moto's nose & upper lip!
+      g.fillStyle = '#3c241c';
+      const freckles = [
+        [-0.062, 0.115, 0.022, 0.017], // left nose wing
+        [-0.042, 0.155, 0.016, 0.014], // left nostril rim
+        [ 0.056, 0.112, 0.023, 0.018], // right nose wing
+        [ 0.038, 0.156, 0.017, 0.014], // right nostril rim
+        [ 0.022, 0.078, 0.016, 0.013], // upper bridge freckle
+        [-0.095, 0.215, 0.013, 0.011], // left upper lip corner
+        [ 0.092, 0.212, 0.014, 0.011]  // right upper lip corner
+      ];
+      freckles.forEach(([fx, fy, rx, ry]) => {
+        g.beginPath();
+        g.ellipse(fx * unit, fy * unit, rx * unit, ry * unit, 0.18, 0, Math.PI * 2);
+        g.fill();
+      });
 
       // Mouth (:3, cute blep when belly-up cuddling, or :o when munching!)
       g.strokeStyle = '#5a3220';
-      g.lineWidth = 2.2;
+      g.lineWidth = 2.1;
       if (mood === 'munch') {
         const chew = Math.abs(Math.sin(tTime * 16));
         g.fillStyle = '#e06b82';
         g.beginPath();
-        g.ellipse(0, unit * 0.24, unit * 0.075, unit * (0.04 + chew * 0.045), 0, 0, Math.PI * 2);
+        g.ellipse(0, unit * 0.25, unit * 0.075, unit * (0.04 + chew * 0.045), 0, 0, Math.PI * 2);
         g.fill();
         g.stroke();
       } else {
         if (isBellyUp || mood === 'cuddle') {
-          // Tiny adorable pink blep tongue peek (Photo #1!)
           g.fillStyle = '#ff8da8';
           g.beginPath();
-          g.ellipse(0, unit * 0.265, unit * 0.052, unit * 0.046, 0, 0, Math.PI);
+          g.ellipse(0, unit * 0.275, unit * 0.05, unit * 0.044, 0, 0, Math.PI);
           g.fill();
         }
         g.beginPath();
-        g.arc(-unit * 0.072, unit * 0.2, unit * 0.072, 0.12 * Math.PI, 0.9 * Math.PI);
+        g.arc(-unit * 0.072, unit * 0.205, unit * 0.072, 0.12 * Math.PI, 0.9 * Math.PI);
         g.stroke();
         g.beginPath();
-        g.arc(unit * 0.072, unit * 0.2, unit * 0.072, 0.1 * Math.PI, 0.88 * Math.PI);
+        g.arc(unit * 0.072, unit * 0.205, unit * 0.072, 0.1 * Math.PI, 0.88 * Math.PI);
         g.stroke();
       }
 
@@ -631,10 +698,10 @@
       g.lineWidth = 1.85;
       [-1, 1].forEach((dir) => {
         g.beginPath();
-        g.moveTo(dir * unit * 0.34, unit * 0.12);
-        g.quadraticCurveTo(dir * unit * 0.58, unit * 0.08, dir * unit * 0.84, unit * 0.03);
-        g.moveTo(dir * unit * 0.35, unit * 0.19);
-        g.quadraticCurveTo(dir * unit * 0.6, unit * 0.2, dir * unit * 0.85, unit * 0.25);
+        g.moveTo(dir * unit * 0.34, unit * 0.14);
+        g.quadraticCurveTo(dir * unit * 0.6, unit * 0.09, dir * unit * 0.88, unit * 0.04);
+        g.moveTo(dir * unit * 0.35, unit * 0.21);
+        g.quadraticCurveTo(dir * unit * 0.62, unit * 0.22, dir * unit * 0.89, unit * 0.27);
         g.moveTo(dir * unit * 0.24, -unit * 0.2);
         g.lineTo(dir * unit * 0.44, -unit * 0.34);
         g.stroke();
@@ -780,11 +847,8 @@
         g.ellipse(unit * 0.22, -unit * 0.42, unit * 0.62, unit * 0.36, 0, 0, Math.PI * 2);
         g.fill();
 
-        // Snowy-white fluffy chest bib (Photo #1!)
-        g.fillStyle = '#fffcf7';
-        g.beginPath();
-        g.ellipse(-unit * 0.32, -unit * 0.52, unit * 0.48, unit * 0.35, -0.2, 0, Math.PI * 2);
-        g.fill();
+        // Lush scalloped snow-white fluffy chest mane (front-view photos!)
+        drawFluffyChestMane(-unit * 0.26, -unit * 0.54, unit * 0.88);
 
         // Curled white paws with tiny pink toe beans!
         drawWhitePawWithBeans(-unit * 0.28, -unit * 0.88, unit * 0.17, unit * 0.13, -0.45);
@@ -804,59 +868,45 @@
         /* ---------- FLUFFY SITTING POSE (Photo #2 & 03-moto-moto.jpg) ---------- */
         drawPlushTail(unit, unit * 0.68, -unit * 0.22, wag);
 
-        // Plush honey-ginger fluffy torso with cheek/shoulder coat fullness
+        // Richer golden-ginger fluffy torso with feathered fur texture
         const bodyGrad = g.createRadialGradient(-unit * 0.18, -unit * 0.72, unit * 0.15, 0, -unit * 0.52, unit * 1.15);
-        bodyGrad.addColorStop(0, '#fae0b4');
-        bodyGrad.addColorStop(0.58, '#e8a257');
-        bodyGrad.addColorStop(1, '#c87c34');
+        bodyGrad.addColorStop(0, '#f0b872');
+        bodyGrad.addColorStop(0.55, '#dc8c3e');
+        bodyGrad.addColorStop(1, '#ba6d24');
         g.fillStyle = bodyGrad;
-        g.strokeStyle = '#8d5320';
+        g.strokeStyle = '#824718';
         g.lineWidth = 2.2;
         g.beginPath();
-        g.ellipse(0, -unit * 0.48, unit * 0.88, unit * 0.56, 0, 0, Math.PI * 2);
+        g.ellipse(0, -unit * 0.48, unit * 0.88, unit * 0.58, 0, 0, Math.PI * 2);
         g.fill();
         g.stroke();
 
-        // Soft tabby stripes on flanks
-        g.strokeStyle = 'rgba(168, 92, 24, 0.42)';
-        g.lineWidth = unit * 0.075;
+        // Soft tabby stripes & subtle feathered flank strokes
+        g.strokeStyle = 'rgba(148, 72, 16, 0.42)';
+        g.lineWidth = unit * 0.068;
         g.lineCap = 'round';
         [-1, 1].forEach((dir) => {
           g.beginPath();
-          g.moveTo(dir * unit * 0.58, -unit * 0.62);
-          g.lineTo(dir * unit * 0.79, -unit * 0.56);
-          g.moveTo(dir * unit * 0.61, -unit * 0.43);
-          g.lineTo(dir * unit * 0.82, -unit * 0.4);
+          g.moveTo(dir * unit * 0.56, -unit * 0.64);
+          g.lineTo(dir * unit * 0.79, -unit * 0.57);
+          g.moveTo(dir * unit * 0.6, -unit * 0.44);
+          g.lineTo(dir * unit * 0.83, -unit * 0.4);
           g.stroke();
         });
 
-        // Fluffy white chest bib (pechera blanca) + honey-cream lower tummy
-        g.fillStyle = '#fae8ca';
-        g.beginPath();
-        g.ellipse(0, -unit * 0.24, unit * 0.48, unit * 0.25, 0, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = '#fffcf7';
-        g.beginPath();
-        g.moveTo(-unit * 0.44, -unit * 0.72);
-        g.quadraticCurveTo(0, -unit * 0.14, unit * 0.44, -unit * 0.72);
-        g.closePath();
-        g.fill();
+        // Tall fluffy snow-white front legs/socks emerging under chest mane (front-view Photo #1!)
+        [-1, 1].forEach((dir) => {
+          g.fillStyle = '#fffcf7';
+          g.strokeStyle = '#9c6230';
+          g.lineWidth = 1.9;
+          g.beginPath();
+          g.roundRect(dir * unit * 0.24 - unit * 0.13, -unit * 0.48, unit * 0.26, unit * 0.44, unit * 0.11);
+          g.fill();
+          g.stroke();
+        });
 
-        // Slim dark-blue collar peeking inside white ruff (Photo #2!)
-        g.strokeStyle = '#2b4764';
-        g.lineWidth = unit * 0.095;
-        g.lineCap = 'round';
-        g.beginPath();
-        g.arc(0, -unit * 1.0, unit * 0.46, Math.PI * 0.22, Math.PI * 0.78);
-        g.stroke();
-        // Tiny silver collar tag
-        g.fillStyle = '#e2e8f0';
-        g.strokeStyle = '#64748b';
-        g.lineWidth = 1;
-        g.beginPath();
-        g.arc(0, -unit * 0.52, unit * 0.065, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
+        // Lush scalloped snow-white lion-mane chest ruff (hides collar naturally from front!)
+        drawFluffyChestMane(0, -unit * 0.54, unit * 0.96);
 
         // Head
         g.save();
@@ -867,22 +917,22 @@
         drawMotoFace(unit, false);
         g.restore();
 
-        // Snow-white front socks/paws
+        // Snow-white front paws neatly resting on blanket
         [-1, 1].forEach((dir) => {
           g.fillStyle = '#fffcf7';
           g.strokeStyle = '#9c6230';
           g.lineWidth = 2;
           g.beginPath();
-          g.ellipse(dir * unit * 0.34, -unit * 0.04, unit * 0.21, unit * 0.13, 0, 0, Math.PI * 2);
+          g.ellipse(dir * unit * 0.24, -unit * 0.04, unit * 0.19, unit * 0.12, 0, 0, Math.PI * 2);
           g.fill();
           g.stroke();
           g.strokeStyle = '#dfc3ac';
           g.lineWidth = 1.4;
           g.beginPath();
-          g.moveTo(dir * unit * 0.29, -unit * 0.02);
-          g.lineTo(dir * unit * 0.29, unit * 0.055);
-          g.moveTo(dir * unit * 0.39, -unit * 0.02);
-          g.lineTo(dir * unit * 0.39, unit * 0.055);
+          g.moveTo(dir * unit * 0.2, -unit * 0.02);
+          g.lineTo(dir * unit * 0.2, unit * 0.05);
+          g.moveTo(dir * unit * 0.28, -unit * 0.02);
+          g.lineTo(dir * unit * 0.28, unit * 0.05);
           g.stroke();
         });
       }
