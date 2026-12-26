@@ -43,6 +43,11 @@ window.APP_CONFIG = {
   TRUCO_WANT_TEXT: 'Con vos quiero todo',
   TRUCO_SECRET_CARD_TEXT: 'ya me ganaste el corazon y ahora tambien el truco, te amo.',
 
-  // Texto exacto final (Escena 9)
+  // Textos del minijuego de Monopoly (Escena 8)
+  MONOPOLY_JAIL_TITLE: 'Presa por robarme el corazón',
+  MONOPOLY_JAIL_CARD: 'Válida por un beso a Gero 💋',
+  MONOPOLY_BANKRUPT_TEXT: 'Ya no me queda nada, porque ya sos dueña de todo lo mío. Te amo.',
+
+  // Texto exacto final (Escena 10)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
