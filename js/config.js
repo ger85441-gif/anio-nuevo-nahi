@@ -53,8 +53,11 @@ window.APP_CONFIG = {
   CHINCHON_LETTERS: ['T', 'E', 'A', 'M', 'O', '♡', '!'],
 
   // Texto tierno de Moto Moto (Escena 10)
-  MOTOMOTO_FINAL_TEXT: 'Nahi es la mejor dueña del mundo, pero Gero también te ama tanto como yo.',
+  MOTOMOTO_FINAL_TEXT: 'Tus caricias son mimitos para mi alma. Gero me conto que le pasa lo mismo',
 
-  // Texto exacto final (Escena 12)
+  // Texto exacto de la Tienda de Gero (Escena 11)
+  SHOP_ERROR_TEXT: 'Error: esta compra no puede ser procesada. Razon: Ya sos dueña de eso.',
+
+  // Texto exacto final (Escena 13)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
