@@ -1947,11 +1947,12 @@ body {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.4rem 0.55rem;
+  padding: 0.36rem 0.5rem;
   border-radius: 16px;
   background: rgba(12, 28, 20, 0.78);
   border: 1.5px solid rgba(255, 255, 255, 0.16);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  opacity: 0.6;
+  transition: opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .mono-player-gero {
@@ -1959,13 +1960,15 @@ body {
 }
 
 .mono-player.is-turn {
+  opacity: 1;
   border-color: #f6d38b;
-  box-shadow: 0 0 14px rgba(246, 211, 139, 0.35);
+  box-shadow: 0 0 16px rgba(246, 211, 139, 0.42);
 }
 
 .mono-player.is-bankrupt {
+  opacity: 1;
   border-color: #ef4444;
-  background: rgba(88, 16, 24, 0.85);
+  background: rgba(88, 16, 24, 0.88);
 }
 
 .mono-avatar {
@@ -2010,26 +2013,55 @@ body {
   color: #fca5a5;
 }
 
-.mono-status {
-  margin: 0;
-  padding: 0.28rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #fff3cc;
-  font-size: 0.76rem;
-  font-weight: 700;
+/* Big unmistakable Turn Banner */
+.mono-turn-banner {
+  width: 100%;
+  padding: 0.46rem 0.8rem;
+  border-radius: 16px;
   text-align: center;
-  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  border: 2px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Classic 4x4 Perimeter Board */
+.mono-turn-banner.is-nahi {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.32), rgba(131, 24, 67, 0.68));
+  border-color: rgba(255, 165, 210, 0.88);
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.28);
+}
+
+.mono-turn-banner.is-gero {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.34), rgba(30, 58, 138, 0.72));
+  border-color: rgba(246, 211, 139, 0.9);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.28);
+}
+
+.mono-turn-title {
+  font-size: clamp(1.05rem, 4.6vw, 1.24rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: #fffdf7;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.42);
+}
+
+.mono-turn-sub {
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff3cc;
+}
+
+/* Classic 5x5 Perimeter Board */
 .mono-board {
-  width: min(92vw, 364px);
+  width: min(94vw, 372px);
   aspect-ratio: 1 / 1;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
   gap: 2px;
   padding: 3px;
   border-radius: 12px;
@@ -2040,15 +2072,15 @@ body {
 }
 
 .mono-center {
-  grid-column: 2 / span 2;
-  grid-row: 2 / span 2;
+  grid-column: 2 / span 3;
+  grid-row: 2 / span 3;
   background: radial-gradient(circle at center, #dff2e2 0%, #c6e3ca 100%);
-  border-radius: 4px;
+  border-radius: 5px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 0.55rem 0.4rem;
+  padding: 0.95rem 0.55rem 0.85rem;
   position: relative;
   overflow: hidden;
 }
@@ -2156,9 +2188,14 @@ body {
   100% { transform: scale(1); }
 }
 
+.mono-tile.is-step-glow {
+  box-shadow: inset 0 0 0 3px #f59e0b, 0 0 12px rgba(245, 158, 11, 0.7);
+  z-index: 6;
+}
+
 .mono-band {
   width: calc(100% + 4px);
-  height: 20px;
+  height: 16px;
   margin-left: -2px;
   margin-right: -2px;
   border-bottom: 1.5px solid #2b2620;
@@ -2169,7 +2206,7 @@ body {
 }
 
 .mono-hotel {
-  font-size: 0.78rem;
+  font-size: 0.68rem;
   line-height: 1;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
 }
@@ -2179,19 +2216,20 @@ body {
 }
 
 .mono-tname {
-  font-size: 0.56rem;
+  font-size: 0.48rem;
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.06;
   color: #1e1812;
-  padding: 1px 2px 0;
+  padding: 1px 1px 0;
+  word-break: break-word;
 }
 
 .mono-tname-special {
-  font-size: 0.55rem;
+  font-size: 0.48rem;
 }
 
 .mono-tprice {
-  font-size: 0.58rem;
+  font-size: 0.52rem;
   font-weight: 800;
   color: #3d342a;
 }
@@ -2201,9 +2239,9 @@ body {
 }
 
 .mono-ticon {
-  font-size: 1.28rem;
+  font-size: 1.12rem;
   line-height: 1;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .mono-tile-go {
@@ -2309,16 +2347,16 @@ body {
 }
 
 .mono-token {
-  width: 24px;
-  height: 24px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
-  font-size: 0.85rem;
+  font-size: 0.74rem;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.42);
-  animation: tokenPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: tokenPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mono-token.is-nahi {
