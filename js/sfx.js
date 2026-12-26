@@ -344,6 +344,15 @@
       playTone(520, 740, 0.09, 'sine', 0.055, 0.24);
     },
 
+    playShopDecline() {
+      // Playful double decline beep followed by a sweet warm chime
+      playTone(460, 340, 0.095, 'triangle', 0.085, 0);
+      playTone(420, 300, 0.11, 'triangle', 0.085, 0.11);
+      [659.25, 880, 1046.5].forEach((f, i) => {
+        playTone(f, f * 1.005, 0.48, 'sine', 0.06, 0.28 + i * 0.07);
+      });
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
