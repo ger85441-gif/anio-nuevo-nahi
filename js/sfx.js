@@ -292,6 +292,58 @@
       playTone(680, 480, 0.16, 'triangle', 0.08, 0.14);
     },
 
+    playCatPurr() {
+      const c = ensureContext();
+      if (!c) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const lfo = c.createOscillator();
+      const lfoGain = c.createGain();
+      const gain = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(112, now);
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(26, now);
+      lfoGain.gain.setValueAtTime(0.032, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.065, now + 0.06);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.3);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
+      lfo.connect(lfoGain);
+      lfoGain.connect(gain.gain);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + 0.46);
+      lfo.stop(now + 0.46);
+    },
+
+    playCatMeow() {
+      const c = ensureContext();
+      if (!c) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(960, now + 0.08);
+      osc.frequency.exponentialRampToValueAtTime(600, now + 0.24);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.085, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + 0.27);
+    },
+
+    playCatMunch() {
+      playFilteredNoise(2400, 1.8, 0.05, 0.09, 0);
+      playFilteredNoise(2600, 1.8, 0.05, 0.09, 0.14);
+      playTone(520, 740, 0.09, 'sine', 0.055, 0.24);
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
