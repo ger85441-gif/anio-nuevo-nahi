@@ -5,7 +5,7 @@
     const cfg = window.APP_CONFIG || {};
     const FINAL_TEXT =
       cfg.MOTOMOTO_FINAL_TEXT ||
-      'Nahi es la mejor dueña del mundo, pero Gero también te ama tanto como yo.';
+      'Tus caricias son mimitos para mi alma. Gero me conto que le pasa lo mismo';
 
     el.innerHTML = `
       <div class="moto-shell">
