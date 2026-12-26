@@ -3157,7 +3157,226 @@ body {
 }
 
 /* =====================================================================
-   SCENE 10: Dumpling Squishy Interactive
+   SCENE 10: Cuidá a Moto Moto (Mini Tamagotchi Interactivo)
+===================================================================== */
+.scene-motomoto {
+  justify-content: flex-start;
+  align-items: center;
+  padding: max(3.05rem, calc(env(safe-area-inset-top) + 2.65rem)) 0.8rem max(4.35rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 35%, #5c2144 0%, #2b1024 66%, #140814 100%);
+}
+
+.moto-shell {
+  width: min(100%, 392px);
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.moto-device {
+  width: 100%;
+  padding: 0.95rem 0.9rem 1.05rem;
+  border-radius: 30px;
+  background: linear-gradient(165deg, #ffe7f0 0%, #f8c6da 55%, #ee9fc0 100%);
+  border: 3px solid #fff4f8;
+  box-shadow:
+    0 20px 46px rgba(0, 0, 0, 0.45),
+    inset 0 -6px 0 rgba(190, 74, 124, 0.24),
+    0 0 36px rgba(255, 133, 182, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.moto-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.25rem;
+}
+
+.moto-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #6f1942;
+}
+
+.moto-hearts-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px solid rgba(190, 24, 93, 0.28);
+}
+
+.moto-mheart {
+  font-size: 1rem;
+  line-height: 1;
+  color: #c05784;
+  transition: transform 0.22s ease;
+}
+
+.moto-mheart.is-filled {
+  animation: tileClaimPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.moto-screen {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid #d479a0;
+  background: #fff5f8;
+  box-shadow: inset 0 4px 12px rgba(140, 40, 82, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.moto-speech {
+  padding: 0.5rem 0.7rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #6f1942;
+  background: #fffaf2;
+  border-bottom: 1.5px dashed rgba(212, 121, 160, 0.45);
+}
+
+.moto-speech.is-pop {
+  animation: cardPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.moto-canvas-wrap {
+  width: 100%;
+  height: clamp(210px, 31vh, 252px);
+  touch-action: none;
+  cursor: grab;
+  position: relative;
+}
+
+.moto-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+#moto-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 3 Care Buttons */
+.moto-care-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.moto-care-row[hidden] {
+  display: none !important;
+}
+
+.moto-care-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  padding: 0.62rem 0.35rem;
+  border-radius: 16px;
+  border: 2px solid #fff6fa;
+  background: linear-gradient(180deg, #ff7eb5 0%, #e04788 100%);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #a3265d, 0 10px 18px rgba(163, 38, 93, 0.28);
+  touch-action: manipulation;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.moto-care-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #a3265d;
+}
+
+.moto-care-ico {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Moto Moto final cute card */
+.moto-love-card {
+  padding: 0.9rem 0.85rem 0.85rem;
+  border-radius: 18px;
+  background: #fffdf8;
+  border: 2px solid #e04788;
+  box-shadow: 0 10px 24px rgba(111, 25, 66, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+}
+
+.moto-love-card[hidden] {
+  display: none !important;
+}
+
+.moto-love-card.is-pop {
+  animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.moto-love-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #be185d;
+}
+
+.moto-love-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #5a1234;
+}
+
+.moto-love-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+
+.moto-love-actions .primary-btn,
+.moto-love-actions .ghost-btn {
+  min-height: 40px;
+  padding: 0.48rem 1rem;
+  font-size: 0.85rem;
+}
+
+.moto-replay-btn {
+  background: rgba(111, 25, 66, 0.08);
+  color: #6f1942;
+  border-color: rgba(111, 25, 66, 0.25);
+}
+
+/* =====================================================================
+   SCENE 11: Dumpling Squishy Interactive
 ===================================================================== */
 .scene-dumpling {
   justify-content: flex-start;
@@ -3272,7 +3491,7 @@ body {
 }
 
 /* =====================================================================
-   SCENE 11: Finale
+   SCENE 12: Finale
 ===================================================================== */
 .scene-finale {
   overflow: hidden;
