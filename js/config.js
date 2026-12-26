@@ -52,6 +52,9 @@ window.APP_CONFIG = {
   CHINCHON_GERO_LINE: 'no pude armar nada, al menos no en estas reglas.',
   CHINCHON_LETTERS: ['T', 'E', 'A', 'M', 'O', '♡', '!'],
 
-  // Texto exacto final (Escena 11)
+  // Texto tierno de Moto Moto (Escena 10)
+  MOTOMOTO_FINAL_TEXT: 'Nahi es la mejor dueña del mundo, pero Gero también te ama tanto como yo.',
+
+  // Texto exacto final (Escena 12)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
