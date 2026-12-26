@@ -1,0 +1,295 @@
+(function () {
+  'use strict';
+
+  const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.5, 1567.98, 1760.0, 2093.0, 2349.32];
+
+  let audioCtx = null;
+  let noiseBuffer = null;
+  const buffers = {};
+  const fallbackEls = {};
+  let preloaded = false;
+  let lastSquishTime = 0;
+
+  function ensureContext() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) {
+      try {
+        audioCtx = new Ctx();
+      } catch (_) {
+        return null;
+      }
+    }
+    if (audioCtx.state === 'suspended') {
+      try {
+        audioCtx.resume().catch(() => {});
+      } catch (_) {}
+    }
+    if (!noiseBuffer && audioCtx) {
+      const len = audioCtx.sampleRate * 1.2;
+      noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+    }
+    return audioCtx;
+  }
+
+  function loadAudioAsset(key, url) {
+    // Prepare HTMLAudioElement fallback (great for file://)
+    try {
+      const el = new Audio(url);
+      el.preload = 'auto';
+      fallbackEls[key] = el;
+    } catch (_) {}
+
+    if (window.location.protocol === 'file:' || typeof fetch !== 'function') return;
+    fetch(url)
+      .then((r) => (r.ok ? r.arrayBuffer() : null))
+      .then((arr) => {
+        if (!arr) return null;
+        const c = ensureContext();
+        if (!c) return null;
+        return c.decodeAudioData(arr);
+      })
+      .then((decoded) => {
+        if (decoded) buffers[key] = decoded;
+      })
+      .catch(() => {});
+  }
+
+  function preloadAssets() {
+    if (preloaded) return;
+    preloaded = true;
+    loadAudioAsset('miBombo', 'audio/mi-bombo.mp3');
+    loadAudioAsset('risas', 'audio/risas.mp3');
+  }
+
+  function playBuffer(key, volume, delaySec) {
+    const vol = volume == null ? 0.9 : volume;
+    const delay = delaySec || 0;
+    const c = ensureContext();
+    if (c && buffers[key]) {
+      try {
+        const src = c.createBufferSource();
+        src.buffer = buffers[key];
+        const gain = c.createGain();
+        gain.gain.value = vol;
+        src.connect(gain);
+        gain.connect(c.destination);
+        src.start(c.currentTime + delay);
+        return true;
+      } catch (_) {}
+    }
+
+    const el = fallbackEls[key];
+    if (el) {
+      const run = () => {
+        try {
+          el.currentTime = 0;
+          el.volume = Math.max(0, Math.min(1, vol));
+          el.play().catch(() => {});
+        } catch (_) {}
+      };
+      if (delay > 0) setTimeout(run, delay * 1000);
+      else run();
+      return true;
+    }
+    return false;
+  }
+
+  function playTone(freqStart, freqEnd, duration, type, volume, delaySec) {
+    const c = ensureContext();
+    if (!c) return;
+    const t0 = c.currentTime + (delaySec || 0);
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freqStart, t0);
+    if (freqEnd && freqEnd !== freqStart) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t0 + duration);
+    }
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(volume || 0.14, t0 + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.02);
+  }
+
+  function playFilteredNoise(filterFreq, q, duration, volume, delaySec, filterType) {
+    const c = ensureContext();
+    if (!c || !noiseBuffer) return;
+    const t0 = c.currentTime + (delaySec || 0);
+    const src = c.createBufferSource();
+    src.buffer = noiseBuffer;
+    const filter = c.createBiquadFilter();
+    filter.type = filterType || 'bandpass';
+    filter.frequency.setValueAtTime(filterFreq, t0);
+    filter.Q.setValueAtTime(q || 1.2, t0);
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(volume || 0.12, t0 + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(c.destination);
+    src.start(t0);
+    src.stop(t0 + duration + 0.03);
+  }
+
+  function unlock() {
+    ensureContext();
+    preloadAssets();
+  }
+
+  // Unlock automatically on first user gesture anywhere
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((ev) => {
+    document.addEventListener(ev, unlock, { passive: true, once: false });
+  });
+
+  window.SFX = {
+    unlock,
+    preload: preloadAssets,
+
+    playTap() {
+      playTone(620, 420, 0.06, 'triangle', 0.065);
+    },
+
+    playUnlockChime() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        playTone(f, f * 1.01, 0.36, 'sine', 0.09, i * 0.08);
+      });
+    },
+
+    playPageFlip() {
+      playFilteredNoise(1800, 1.4, 0.085, 0.065);
+    },
+
+    playOct20Bloom() {
+      [261.63, 329.63, 392.0, 493.88, 587.33].forEach((f, i) => {
+        playTone(f, f, 1.4, 'sine', 0.055, i * 0.045);
+      });
+      playTone(1046.5, 1318.5, 0.9, 'triangle', 0.045, 0.18);
+    },
+
+    playPaperRustle() {
+      playFilteredNoise(1300, 0.9, 0.28, 0.055);
+      playFilteredNoise(2400, 1.2, 0.22, 0.035, 0.09);
+    },
+
+    playGrapePop(index) {
+      const freq = PENTATONIC[Math.max(0, Math.min(PENTATONIC.length - 1, index || 0))];
+      playTone(300, 680, 0.09, 'sine', 0.1);
+      playTone(freq, freq, 0.28, 'triangle', 0.09, 0.04);
+    },
+
+    playDragPick() {
+      playTone(340, 480, 0.065, 'sine', 0.07);
+    },
+
+    playDragDrop() {
+      playTone(460, 290, 0.075, 'sine', 0.075);
+    },
+
+    playMarbleShoot() {
+      playFilteredNoise(2600, 2.2, 0.07, 0.08);
+      playTone(220, 480, 0.08, 'triangle', 0.06);
+    },
+
+    playMarbleHit() {
+      // Crisp glass-on-ceramic clack
+      playTone(1650, 920, 0.09, 'triangle', 0.14);
+      playTone(2900, 1400, 0.05, 'sine', 0.08);
+    },
+
+    playMateBounce(intensity) {
+      const v = Math.max(0.18, Math.min(1, intensity || 0.7));
+      // Warm hollow wooden thud
+      playTone(155 * (0.9 + v * 0.25), 58, 0.16, 'sine', 0.22 * v);
+      playFilteredNoise(380, 1.5, 0.09, 0.12 * v);
+    },
+
+    playBombillaClink(intensity) {
+      const v = Math.max(0.2, Math.min(1, intensity || 0.7));
+      // Metallic silver straw clink
+      playTone(2480, 2440, 0.24, 'sine', 0.09 * v);
+      playTone(3790, 3720, 0.18, 'sine', 0.06 * v);
+      playTone(1860, 1810, 0.2, 'triangle', 0.045 * v);
+    },
+
+    playYerbaPour() {
+      playFilteredNoise(2900, 0.75, 0.55, 0.07, 0, 'bandpass');
+      playFilteredNoise(4200, 1.0, 0.42, 0.045, 0.14, 'highpass');
+    },
+
+    playMateMemeAndLaughs() {
+      preloadAssets();
+      // Gently duck Sweater Weather so the meme + laughter stand out clearly
+      if (window.BGMusic && typeof window.BGMusic.duck === 'function') {
+        window.BGMusic.duck(3800);
+      }
+      // Trimmed Mi Bombo starts right at impact buildup so "BOMBO!" lands with the mate crash
+      playBuffer('miBombo', 0.95, 0);
+      // Warm group laughter kicks in right as the mate finishes bouncing & spilling
+      playBuffer('risas', 0.65, 0.78);
+    },
+
+    playSquish(amount) {
+      const now = performance.now();
+      if (now - lastSquishTime < 140) return;
+      lastSquishTime = now;
+      const a = Math.max(0.2, Math.min(1, amount || 0.5));
+      playTone(200 + a * 90, 340 + a * 120, 0.09, 'sine', 0.055 * a);
+    },
+
+    playBoing() {
+      playTone(190, 390, 0.22, 'sine', 0.085);
+      playTone(390, 260, 0.18, 'sine', 0.05, 0.12);
+    },
+
+    playFireworkPop() {
+      playFilteredNoise(650, 0.8, 0.14, 0.045);
+      playFilteredNoise(3200, 1.6, 0.26, 0.025, 0.04, 'highpass');
+    },
+
+    playClothSwap() {
+      playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
+      playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
+    },
+
+    playSpray() {
+      playFilteredNoise(4600, 0.7, 0.34, 0.13, 0, 'highpass');
+      playFilteredNoise(2800, 1.1, 0.22, 0.08, 0.03, 'bandpass');
+    },
+
+    playScissorSnip() {
+      playTone(2600, 1100, 0.055, 'triangle', 0.11);
+      playFilteredNoise(4200, 2.2, 0.045, 0.1, 0.015, 'highpass');
+      playTone(3200, 1600, 0.04, 'sine', 0.08, 0.045);
+    },
+
+    playClipperBuzz() {
+      const c = ensureContext();
+      if (!c) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      const filter = c.createBiquadFilter();
+      const gain = c.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(118, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(640, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.075, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+  };
+})();
