@@ -48,6 +48,10 @@ window.APP_CONFIG = {
   MONOPOLY_JAIL_CARD: 'Válida por un beso a Gero 💋',
   MONOPOLY_BANKRUPT_TEXT: 'Ya no me queda nada, porque ya sos dueña de todo lo mío. Te amo.',
 
-  // Texto exacto final (Escena 10)
+  // Textos exactos del minijuego de Chinchón (Escena 9)
+  CHINCHON_GERO_LINE: 'no pude armar nada, al menos no en estas reglas.',
+  CHINCHON_LETTERS: ['T', 'E', 'A', 'M', 'O', '♡', '!'],
+
+  // Texto exacto final (Escena 11)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
