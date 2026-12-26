@@ -2786,10 +2786,11 @@ body {
   margin-top: 2px;
 }
 
-/* Center Felt: MAZO & POZO */
+/* Center Felt: MAZO & POZO during play, then Gero's 7 flipping cards ON THE TABLE */
 .chin-felt {
   width: 100%;
-  padding: 0.9rem 1.1rem;
+  min-height: 138px;
+  padding: 0.78rem 0.55rem;
   border-radius: 22px;
   background: radial-gradient(circle at center, #1d5d3d 0%, #103b26 78%, #0a2417 100%);
   border: 2.5px solid #c99d56;
@@ -2797,7 +2798,78 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  overflow: visible;
+}
+
+.chin-felt-hearts {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.chin-piles-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 2.1rem;
+  width: 100%;
+}
+
+.chin-piles-view[hidden] {
+  display: none !important;
+}
+
+/* In-table 7-card reveal container */
+.chin-table-reveal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.chin-table-reveal[hidden] {
+  display: none !important;
+}
+
+.chin-table-reveal.is-dealt {
+  animation: cardPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chin-reveal-table-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+.chin-end-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.chin-end-actions[hidden] {
+  display: none !important;
+}
+
+.chin-end-actions.is-visible {
+  animation: cardPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chin-end-actions .primary-btn,
+.chin-end-actions .ghost-btn {
+  min-height: 40px;
+  padding: 0.48rem 1.05rem;
+  font-size: 0.86rem;
 }
 
 .chin-pile {
@@ -2957,6 +3029,11 @@ body {
   box-shadow: 0 0 0 2px #fb7185, 0 0 12px rgba(251, 113, 133, 0.55);
 }
 
+.chin-card-btn.is-cut-ready {
+  box-shadow: 0 0 0 2.5px #fde047, 0 0 16px rgba(253, 224, 71, 0.72);
+  animation: pilePulse 1.1s ease-in-out infinite;
+}
+
 .chin-card-btn:active {
   transform: translateY(-6px);
 }
@@ -2965,19 +3042,35 @@ body {
   animation: cardNudge 0.35s ease;
 }
 
-.chin-drop-tag {
+.chin-drop-tag,
+.chin-cut-badge,
+.chin-keep-badge {
   position: absolute;
   left: 50%;
   bottom: -6px;
   transform: translateX(-50%);
   padding: 1px 6px;
   border-radius: 999px;
-  background: #e11d48;
-  color: #fff;
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   font-weight: 800;
   white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.chin-drop-tag {
+  background: #e11d48;
+  color: #fff;
+}
+
+.chin-cut-badge {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #271203;
+}
+
+.chin-keep-badge {
+  background: rgba(245, 158, 11, 0.9);
+  color: #271203;
+  font-size: 0.5rem;
 }
 
 .chin-card-svg {
@@ -2986,96 +3079,25 @@ body {
   display: block;
 }
 
-/* 7-Card 3D Reveal Overlay (mounted on document.body) */
-.chin-reveal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 960;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem 0.6rem;
-  background: radial-gradient(circle at center, rgba(84, 14, 48, 0.94), rgba(10, 4, 16, 0.97));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.chin-reveal-overlay[hidden] {
-  display: none !important;
-}
-
-.chin-hearts-layer {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.chin-reveal-stage {
-  position: relative;
-  z-index: 4;
-  width: min(100%, 460px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.45rem;
-}
-
-.chin-reveal-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.65rem;
-  text-align: center;
-  padding: 0 0.6rem;
-}
-
-.chin-reveal-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2.5px solid #f6d38b;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
-}
-
-.chin-reveal-quote {
-  max-width: 340px;
-  padding: 0.6rem 0.95rem;
-  border-radius: 18px;
-  background: rgba(255, 246, 251, 0.95);
-  color: #5a0e32;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(1rem, 4.1vw, 1.18rem);
-  font-weight: 700;
-  line-height: 1.32;
-  border: 2px solid #f6d38b;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-}
-
-/* Single horizontal row of all 7 cards: T - E   A - M - O   ♡ - ! */
+/* Single horizontal row of all 7 cards ON THE FELT: T - E   A - M - O   ♡ - ! */
 .chin-letter-row {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 0 2px;
+  gap: 3px;
+  padding: 0 1px;
 }
 
 .chin-lcard-wrap {
   flex: 1 1 0;
-  max-width: 54px;
+  max-width: 48px;
   aspect-ratio: 100 / 145;
   perspective: 900px;
 }
 
 .chin-lcard-wrap.has-word-gap {
-  margin-right: 7px;
+  margin-right: 6px;
 }
 
 .chin-lcard {
@@ -3095,9 +3117,9 @@ body {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 8px;
+  border-radius: 7px;
   overflow: hidden;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.52);
 }
 
 .chin-lfront {
@@ -3107,49 +3129,31 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 114, 179, 0.45);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.52), 0 0 14px rgba(255, 114, 179, 0.45);
 }
 
 .chin-lfront.is-heart-letter .chin-lchar {
   color: #ff99c6;
-  font-size: clamp(1.38rem, 6.2vw, 1.95rem);
+  font-size: clamp(1.22rem, 5.4vw, 1.65rem);
 }
 
 .chin-lcorner {
   position: absolute;
-  font-size: 0.52rem;
+  font-size: 0.48rem;
   color: #f6d38b;
   line-height: 1;
 }
 
-.chin-lcorner.tl { top: 4px; left: 5px; }
-.chin-lcorner.br { bottom: 4px; right: 5px; }
+.chin-lcorner.tl { top: 3px; left: 4px; }
+.chin-lcorner.br { bottom: 3px; right: 4px; }
 
 .chin-lchar {
   font-family: var(--font-display);
-  font-size: clamp(1.32rem, 5.8vw, 1.85rem);
+  font-size: clamp(1.18rem, 5.1vw, 1.6rem);
   font-weight: 700;
   color: #fff6da;
   line-height: 1;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-}
-
-.chin-reveal-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-  opacity: 0;
-  transform: translateY(12px);
-  pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-
-.chin-reveal-actions.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
 }
 
 /* =====================================================================
