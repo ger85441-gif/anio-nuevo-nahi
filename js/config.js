@@ -39,6 +39,10 @@ window.APP_CONFIG = {
     { id: '10', title: 'River Campeón', img: 'images/10-river-campeon.jpg', pos: 'center 25%' }
   ],
 
-  // Texto exacto final (Escena 8)
+  // Textos exactos del minijuego de Truco (Escena 7)
+  TRUCO_WANT_TEXT: 'Con vos quiero todo',
+  TRUCO_SECRET_CARD_TEXT: 'ya me ganaste el corazon y ahora tambien el truco, te amo.',
+
+  // Texto exacto final (Escena 9)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
