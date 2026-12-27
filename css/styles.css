@@ -4049,7 +4049,329 @@ body {
 }
 
 /* =====================================================================
-   SCENE 13: Dumpling Squishy Interactive
+   SCENE 13: The Ramparts of Ice — Visual Novel de Romance
+===================================================================== */
+.scene-anime {
+  justify-content: flex-start;
+  align-items: center;
+  padding: max(3.05rem, calc(env(safe-area-inset-top) + 2.65rem)) 0.85rem max(4.35rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #0d1e3b;
+}
+
+.anime-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.anime-shell {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 416px);
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.78rem;
+}
+
+.anime-ep-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(12, 18, 36, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.anime-ep-jp {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #e0f2fe;
+}
+
+.anime-ep-date {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+/* Spatial Distance Stage */
+.anime-stage {
+  width: 100%;
+  padding: 0.75rem 0.5rem 0.9rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.anime-wall-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.24);
+  border: 1px solid rgba(224, 242, 254, 0.65);
+  color: #e0f2fe;
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+.anime-wall-pill.is-melting {
+  background: rgba(251, 191, 224, 0.28);
+  border-color: rgba(255, 214, 232, 0.78);
+  color: #fff1f7;
+}
+
+.anime-wall-pill.is-melted {
+  background: rgba(255, 125, 181, 0.4);
+  border-color: #fde68a;
+  color: #fff9ec;
+}
+
+.anime-cast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cast-gap, 46px);
+  min-height: 122px;
+  transition: gap 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.anime-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.anime-portrait {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+  background: #1b2844;
+}
+
+.anime-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.anime-char.is-nahi .anime-portrait img {
+  object-position: 55% 24%;
+}
+
+.anime-char-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #fff6fb;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.anime-ice-wall {
+  width: 44px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 14px rgba(125, 211, 252, 0.7));
+  transition: opacity 0.4s ease;
+}
+
+.anime-ice-wall[hidden] {
+  display: none !important;
+}
+
+.anime-ice-wall.is-shatter {
+  animation: bkShake 0.25s ease;
+}
+
+.anime-wall-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.anime-center-heart {
+  font-size: 2.1rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 16px rgba(255, 125, 181, 0.85));
+  animation: cardPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anime-center-heart[hidden] {
+  display: none !important;
+}
+
+/* Visual Novel Dialogue Box */
+.anime-vn-box {
+  width: 100%;
+  padding: 0.95rem 1rem 1rem;
+  border-radius: 22px;
+  background: rgba(16, 14, 34, 0.86);
+  border: 2px solid rgba(255, 224, 240, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.anime-vn-box[hidden] {
+  display: none !important;
+}
+
+.anime-vn-box.is-pop {
+  animation: cardPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anime-speaker {
+  align-self: flex-start;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff7db5, #a855f7);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.anime-dialogue {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #fff7fc;
+}
+
+.anime-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  margin-top: 0.15rem;
+}
+
+.anime-choice-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.62rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 198, 224, 0.55);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff7fc;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.anime-choice-btn:hover,
+.anime-choice-btn:active {
+  background: rgba(255, 125, 181, 0.32);
+  border-color: #ff99c6;
+  transform: scale(1.015);
+}
+
+/* Season 2 End-Card */
+.anime-end-card {
+  width: 100%;
+  padding: 1.25rem 1.05rem;
+  border-radius: 24px;
+  background: rgba(34, 12, 38, 0.88);
+  border: 2px solid #f6d38b;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.52), 0 0 34px rgba(255, 125, 181, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.anime-end-card[hidden] {
+  display: none !important;
+}
+
+.anime-end-card.is-pop {
+  animation: cardPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anime-end-kicker {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffd6e8;
+}
+
+.anime-end-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.32rem, 5.2vw, 1.62rem);
+  font-weight: 700;
+  line-height: 1.26;
+  color: #fff8e6;
+}
+
+.anime-end-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #ffe3f0;
+  font-weight: 600;
+}
+
+.anime-s2-badge {
+  margin-top: 0.2rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #311202;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+}
+
+.anime-end-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+/* =====================================================================
+   SCENE 14: Dumpling Squishy Interactive
 ===================================================================== */
 .scene-dumpling {
   justify-content: flex-start;
@@ -4164,7 +4486,7 @@ body {
 }
 
 /* =====================================================================
-   SCENE 14: Finale
+   SCENE 15: Finale
 ===================================================================== */
 .scene-finale {
   overflow: hidden;
