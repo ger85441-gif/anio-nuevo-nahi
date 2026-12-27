@@ -359,6 +359,12 @@
       playTone(760, 260, 0.08, 'triangle', 0.06, 0.02);
     },
 
+    playIceCrack() {
+      playTone(2800, 1950, 0.11, 'sine', 0.08);
+      playTone(3950, 3100, 0.14, 'triangle', 0.055, 0.03);
+      playFilteredNoise(4600, 2.5, 0.09, 0.06, 0.01, 'highpass');
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
