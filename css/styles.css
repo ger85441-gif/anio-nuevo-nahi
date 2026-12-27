@@ -6331,6 +6331,298 @@ body {
 }
 
 /* =====================================================================
+   SCENE 17: Raspa y Gana 2027 (Siempre 400 Robux)
+===================================================================== */
+.scene-scratch {
+  justify-content: flex-start;
+  align-items: center;
+  padding: max(3.05rem, calc(env(safe-area-inset-top) + 2.65rem)) 0.8rem max(4.5rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.26) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.2) 0%, transparent 45%),
+    linear-gradient(180deg, #1b1026 0%, #0f1d1d 55%, #090e14 100%);
+}
+
+.sc-shell {
+  width: min(100%, 392px);
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sc-ticket {
+  position: relative;
+  width: 100%;
+  padding: 1rem 0.9rem 1.05rem;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #2b1335 0%, #122823 55%, #1d102a 100%);
+  border: 2.5px solid #fbbf24;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.58),
+    0 0 32px rgba(251, 191, 36, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.72rem;
+  overflow: hidden;
+}
+
+.sc-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.sc-flake {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #f8fafc, #94a3b8);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  animation: scFlakeFall 0.55s ease-out forwards;
+}
+
+@keyframes scFlakeFall {
+  0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4) rotate(140deg); }
+}
+
+.sc-win-spark {
+  position: absolute;
+  font-size: 1.35rem;
+  opacity: 0;
+  animation: scSparkBurst 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scSparkBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2); }
+}
+
+.sc-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  text-align: center;
+}
+
+.sc-kicker {
+  padding: 0.24rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1.5px solid rgba(251, 191, 36, 0.58);
+  color: #fde68a;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.sc-title {
+  margin: 0;
+  font-size: clamp(1.18rem, 5vw, 1.38rem);
+  font-weight: 800;
+  color: #fffbeb;
+  line-height: 1.2;
+}
+
+/* 3 Possible Prizes Row */
+.sc-prizes-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+}
+
+.sc-prize-pill {
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.sc-prize-pill.is-dimmed {
+  opacity: 0.38;
+  transform: scale(0.94);
+}
+
+.sc-prize-pill.is-winner {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  border-color: #fffbeb;
+  color: #3b1702;
+  transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.68);
+}
+
+/* Scratch-Off Foil Box */
+.sc-scratch-zone {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid #fde047;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.sc-underlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #065f46 0%, #064e3b 58%, #022c22 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sc-sunburst {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgba(253, 224, 71, 0.26) 0deg 14deg,
+    transparent 14deg 30deg
+  );
+  animation: amSpinRays 16s linear infinite;
+  pointer-events: none;
+}
+
+.sc-prize-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.16rem;
+}
+
+.sc-robux-svg {
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 4px 12px rgba(251, 191, 36, 0.55));
+}
+
+.sc-prize-big {
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde047 50%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.45));
+}
+
+.sc-prize-sub {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #bbf7d0;
+}
+
+.sc-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  cursor: crosshair;
+  touch-action: none;
+  opacity: 1;
+  transition: opacity 0.48s ease;
+}
+
+.sc-canvas.is-cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sc-pct-hint {
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e2e8f0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sc-pct-hint[hidden] {
+  display: none !important;
+}
+
+.sc-pct-hint strong {
+  color: #fde047;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Winner Voucher Box */
+.sc-win-box {
+  width: 100%;
+  padding: 0.85rem 0.8rem 0.9rem;
+  border-radius: 16px;
+  background: rgba(6, 78, 59, 0.56);
+  border: 2px dashed #fde047;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sc-win-box[hidden] {
+  display: none !important;
+}
+
+.sc-win-box.is-pop {
+  animation: cardPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sc-win-title {
+  font-size: 1.04rem;
+  font-weight: 900;
+  color: #fef08a;
+  letter-spacing: 0.02em;
+}
+
+.sc-win-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ecfdf5;
+  line-height: 1.35;
+}
+
+.sc-win-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+/* =====================================================================
    SCENE 14: Dumpling Squishy Interactive
 ===================================================================== */
 .scene-dumpling {
