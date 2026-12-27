@@ -80,6 +80,8 @@ window.APP_CONFIG = {
   // Premios del Raspa y Gana 2027 (Escena 17 — siempre sale 400 Robux)
   SCRATCH_PRIZES: ['1 Squishy', '1 Takis', '400 Robux'],
   SCRATCH_WINNER: '400 Robux',
+  WHATSAPP_PHONE: '5492475400943',
+  SCRATCH_VOUCHER_URL: 'https://ger85441-gif.github.io/anio-nuevo-nahi/premio-400-robux.html',
 
   // Texto exacto final (Escena 19)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
