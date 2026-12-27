@@ -70,7 +70,7 @@
     initStarfield();
 
     const cfg = window.APP_CONFIG || {};
-    const TOTAL = 18;
+    const TOTAL = 19;
     const instances = {};
     let currentScene = null;
     let maxUnlocked = 1;
