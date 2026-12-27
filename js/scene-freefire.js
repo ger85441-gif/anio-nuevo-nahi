@@ -5,7 +5,7 @@
     const cfg = window.APP_CONFIG || {};
     const BOOYAH_TEXT =
       cfg.FF_BOOYAH_TEXT ||
-      'BOOYAH! Gracias por levantarme siempre, en el juego y en la vida.';
+      'Ganamos amor. gracias por levantarme cuando mas lo necesite, tanto en el free como en la vida.';
 
     el.innerHTML = `
       <div class="ff-grid-bg" aria-hidden="true"></div>
