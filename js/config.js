@@ -77,6 +77,10 @@ window.APP_CONFIG = {
   // Texto exacto de Adopt Me — Huevo Legendario 2027 (Escena 16)
   ADOPTME_PET_LABEL: 'MASCOTA ÚNICA: Gero (No se tradea — Dueña: Nahi)',
 
-  // Texto exacto final (Escena 18)
+  // Premios del Raspa y Gana 2027 (Escena 17 — siempre sale 400 Robux)
+  SCRATCH_PRIZES: ['1 Squishy', '1 Takis', '400 Robux'],
+  SCRATCH_WINNER: '400 Robux',
+
+  // Texto exacto final (Escena 19)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
