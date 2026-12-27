@@ -69,7 +69,7 @@
 
             <div class="bk-fighter" id="bk-fighter-gero">
               <div class="bk-avatar-ring is-gero">
-                <img src="images/avatar-gero.jpg" alt="Gero" />
+                <img src="images/avatar-gero-bakugo.jpg" alt="Gero" />
               </div>
               <span class="bk-fname">Gero</span>
             </div>
