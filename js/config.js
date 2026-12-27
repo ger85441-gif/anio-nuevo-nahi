@@ -66,7 +66,7 @@ window.APP_CONFIG = {
   ],
 
   // Texto exacto de Free Fire — Modo Dúo (Escena 13)
-  FF_BOOYAH_TEXT: 'BOOYAH! Gracias por levantarme siempre, en el juego y en la vida.',
+  FF_BOOYAH_TEXT: 'Ganamos amor. gracias por levantarme cuando mas lo necesite, tanto en el free como en la vida.',
 
   // Texto exacto de la Máquina Expendedora de Takis (Escena 14)
   TAKIS_TICKET_TEXT: 'como podes comer esto dios pica una banda te amo aunque te agarre hemorroides en 2 meses por exceso de takis',
