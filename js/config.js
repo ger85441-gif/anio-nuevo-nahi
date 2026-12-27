@@ -69,7 +69,7 @@ window.APP_CONFIG = {
   FF_BOOYAH_TEXT: 'BOOYAH! Gracias por levantarme siempre, en el juego y en la vida.',
 
   // Texto exacto de la Máquina Expendedora de Takis (Escena 14)
-  TAKIS_TICKET_TEXT: 'Picante como vos (y la única adicción que me gusta más que los Takis sos vos)',
+  TAKIS_TICKET_TEXT: 'como podes comer esto dios pica una banda te amo aunque te agarre hemorroides en 2 meses por exceso de takis',
 
   // Texto exacto de Tutorial de Nahi — Maquillando a Gero (Escena 15)
   MAKEUP_SCORE_TEXT: '1000/10 — La mejor maquilladora, aunque sin nada ya sos la más hermosa.',
