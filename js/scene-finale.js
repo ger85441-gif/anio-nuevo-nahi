@@ -117,5 +117,5 @@
   }
 
   window.SCENES = window.SCENES || {};
-  window.SCENES[13] = createFinaleScene;
+  window.SCENES[14] = createFinaleScene;
 })();
