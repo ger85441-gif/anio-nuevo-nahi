@@ -99,7 +99,7 @@
     const cfg = window.APP_CONFIG || {};
     const TICKET_TEXT =
       cfg.TAKIS_TICKET_TEXT ||
-      'Picante como vos (y la única adicción que me gusta más que los Takis sos vos)';
+      'como podes comer esto dios pica una banda te amo aunque te agarre hemorroides en 2 meses por exceso de takis';
 
     el.innerHTML = `
       <div class="takis-shell">
@@ -164,9 +164,9 @@
             <span class="takis-ticket-stamp">🌶️ 100% FUEGO · EDICIÓN NAHI</span>
           </div>
 
-          <div class="takis-torn-wrap">${takisBagSVG(true)}</div>
+          <div class="takis-torn-wrap" id="takis-torn-wrap">${takisBagSVG(true)}</div>
 
-          <div class="takis-end-actions">
+          <div class="takis-end-actions" id="takis-end-actions">
             <button type="button" class="primary-btn" id="takis-next-btn">Seguir →</button>
             <button type="button" class="ghost-btn" id="takis-replay-btn">↻ Sacar otros Takis</button>
           </div>
@@ -187,6 +187,8 @@
     const fxLayerEl = el.querySelector('#takis-fx-layer');
     const ticketEl = el.querySelector('#takis-ticket');
     const ticketTextEl = el.querySelector('#takis-ticket-text');
+    const tornWrapEl = el.querySelector('#takis-torn-wrap');
+    const endActionsEl = el.querySelector('#takis-end-actions');
     const nextBtn = el.querySelector('#takis-next-btn');
     const replayBtn = el.querySelector('#takis-replay-btn');
 
@@ -305,10 +307,11 @@
         } else {
           p.textContent = glyphs[i % glyphs.length];
         }
-        const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.25;
-        const dist = 76 + Math.random() * 98;
+        const t = i / 13;
+        const ang = -Math.PI * (0.92 - t * 0.84) + (Math.random() - 0.5) * 0.14;
+        const dist = 85 + Math.random() * 90;
         p.style.setProperty('--tx', `${Math.round(Math.cos(ang) * dist)}px`);
-        p.style.setProperty('--ty', `${Math.round(Math.sin(ang) * dist - 14)}px`);
+        p.style.setProperty('--ty', `${Math.round(Math.sin(ang) * dist)}px`);
         p.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 260)}deg`);
         fxLayerEl.appendChild(p);
         after(1350, () => {
@@ -323,15 +326,25 @@
       if (window.SFX && typeof window.SFX.playBagTear === 'function') {
         window.SFX.playBagTear();
       }
-      if (window.SFX && typeof window.SFX.playLoveReveal === 'function') {
-        after(120, () => window.SFX.playLoveReveal());
-      }
       machineEl.hidden = true;
       openStageEl.hidden = false;
-      ticketEl.classList.remove('is-pop');
-      void ticketEl.offsetWidth;
-      ticketEl.classList.add('is-pop');
+      ticketEl.classList.remove('is-emerging');
+      tornWrapEl.classList.remove('is-rip');
+      endActionsEl.classList.remove('is-visible');
+      void openStageEl.offsetWidth;
+      tornWrapEl.classList.add('is-rip');
       spawnChipBurst();
+
+      after(220, () => {
+        ticketEl.classList.add('is-emerging');
+        if (window.SFX && typeof window.SFX.playLoveReveal === 'function') {
+          window.SFX.playLoveReveal();
+        }
+      });
+
+      after(950, () => {
+        endActionsEl.classList.add('is-visible');
+      });
     }
 
     keypadEl.addEventListener('click', (ev) => {
@@ -368,6 +381,9 @@
       fxLayerEl.innerHTML = '';
       machineEl.hidden = false;
       openStageEl.hidden = true;
+      ticketEl.classList.remove('is-emerging');
+      tornWrapEl.classList.remove('is-rip');
+      endActionsEl.classList.remove('is-visible');
       coilEl.classList.remove('is-spin');
       shelfBagEl.classList.remove('is-dropped');
       chuteLblEl.hidden = false;
