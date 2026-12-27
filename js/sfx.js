@@ -9,6 +9,7 @@
   const fallbackEls = {};
   let preloaded = false;
   let lastSquishTime = 0;
+  let lastScratchTime = 0;
 
   function ensureContext() {
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -422,6 +423,13 @@
       [523.25, 659.25, 783.99, 1046.5, 1174.66, 1567.98].forEach((f, i) => {
         playTone(f, f * 1.005, 0.72, i % 2 === 0 ? 'triangle' : 'sine', 0.075, 0.12 + i * 0.055);
       });
+    },
+
+    playScratch() {
+      const now = performance.now();
+      if (now - lastScratchTime < 90) return;
+      lastScratchTime = now;
+      playFilteredNoise(2800 + Math.random() * 900, 1.4, 0.055, 0.065);
     },
 
     playClothSwap() {
