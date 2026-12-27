@@ -4675,6 +4675,846 @@ body {
 }
 
 /* =====================================================================
+   SCENE 14: Máquina Expendedora de Takis
+===================================================================== */
+.scene-takis {
+  justify-content: flex-start;
+  align-items: center;
+  padding: max(3.05rem, calc(env(safe-area-inset-top) + 2.65rem)) 0.8rem max(4.5rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 50% 90%, rgba(234, 88, 12, 0.22) 0%, transparent 46%),
+    linear-gradient(180deg, #1b062b 0%, #12041f 58%, #0a0312 100%);
+}
+
+.takis-shell {
+  width: min(100%, 392px);
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.takis-machine {
+  width: 100%;
+  padding: 0.72rem;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #2d0c48 0%, #1d0730 100%);
+  border: 2.5px solid #c084fc;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(192, 132, 252, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.takis-machine[hidden] {
+  display: none !important;
+}
+
+.takis-marquee {
+  text-align: center;
+  padding: 0.42rem 0.75rem;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #b91c1c, #ea580c, #b91c1c);
+  border: 1.5px solid #fde047;
+  color: #fef9c3;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 18px rgba(234, 88, 12, 0.48);
+}
+
+.takis-window {
+  display: grid;
+  grid-template-columns: 0.82fr 1.36fr 0.82fr;
+  gap: 0.48rem;
+  padding: 0.65rem 0.55rem 0.5rem;
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 40%),
+    linear-gradient(180deg, #160926 0%, #0d0517 100%);
+  border: 2px solid rgba(216, 180, 254, 0.48);
+  box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+.takis-slot {
+  position: relative;
+  min-height: 162px;
+  padding: 0.42rem 0.3rem 0.34rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.takis-slot.is-sold {
+  opacity: 0.48;
+}
+
+.takis-slot.is-featured {
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 45%, rgba(234, 88, 12, 0.28), rgba(76, 5, 118, 0.42));
+  border: 2px solid #fb923c;
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.38);
+}
+
+.takis-dummy-snack {
+  width: 50px;
+  height: 76px;
+  margin-top: 14px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #475569, #1e293b);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.takis-dummy-snack.is-alt {
+  width: 40px;
+  height: 68px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #3f3f46, #18181b);
+}
+
+.takis-sold-tag {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(239, 68, 68, 0.3);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.takis-coil {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px dashed rgba(203, 213, 225, 0.48);
+  bottom: 30px;
+  pointer-events: none;
+}
+
+.takis-coil.is-spin {
+  animation: takisSpin 0.68s linear;
+}
+
+@keyframes takisSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(540deg); }
+}
+
+.takis-shelf-bag {
+  position: relative;
+  z-index: 2;
+  width: 96px;
+  display: block;
+  transition: transform 0.58s cubic-bezier(0.32, 0.01, 0.64, 1), opacity 0.42s ease;
+}
+
+.takis-shelf-bag.is-dropped {
+  transform: translateY(185px) rotate(16deg) scale(0.84);
+  opacity: 0;
+}
+
+.takis-bag-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.52));
+}
+
+.takis-code-lbl {
+  position: relative;
+  z-index: 3;
+  padding: 2px 9px;
+  border-radius: 5px;
+  background: #0f172a;
+  color: #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.takis-code-lbl.is-hot {
+  background: #fde047;
+  color: #450a0a;
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.65);
+}
+
+/* Control Panel */
+.takis-ctrl-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.58rem;
+  border-radius: 14px;
+  background: rgba(9, 2, 18, 0.72);
+  border: 1.5px solid rgba(192, 132, 252, 0.34);
+}
+
+.takis-led-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  min-width: 0;
+}
+
+.takis-led {
+  padding: 0.46rem 0.6rem;
+  border-radius: 8px;
+  background: #051610;
+  border: 1.5px solid rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  box-shadow: inset 0 0 12px rgba(16, 185, 129, 0.25);
+}
+
+.takis-led.is-error {
+  background: #22060b;
+  border-color: #f87171;
+  color: #fca5a5;
+  box-shadow: inset 0 0 12px rgba(239, 68, 68, 0.35);
+}
+
+.takis-ctrl-hint {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #e9d5ff;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.takis-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  gap: 0.32rem;
+}
+
+.takis-key {
+  min-height: 38px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.5px solid rgba(216, 180, 254, 0.45);
+  background: linear-gradient(180deg, #4c1d95, #2e1065);
+  color: #faf5ff;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 3px 0 #180638;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.2s ease;
+}
+
+.takis-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #180638;
+}
+
+.takis-key.is-clear {
+  background: linear-gradient(180deg, #7f1d1d, #450a0a);
+  border-color: rgba(252, 165, 165, 0.55);
+}
+
+.takis-key.is-pulse {
+  border-color: #fde047;
+  background: linear-gradient(180deg, #ea580c, #b91c1c);
+  color: #fef9c3;
+  animation: chantPulse 1s ease-in-out infinite;
+}
+
+/* Pickup Chute */
+.takis-chute {
+  position: relative;
+  min-height: 102px;
+  padding: 0.45rem 0.6rem;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #07020c 0%, #130520 100%);
+  border: 2px solid rgba(168, 85, 247, 0.44);
+  box-shadow: inset 0 10px 24px rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.takis-chute-lbl {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(216, 180, 254, 0.42);
+}
+
+.takis-fallen-btn {
+  width: 100%;
+  padding: 0.35rem 0.65rem;
+  border-radius: 10px;
+  border: 1.5px solid #fde047;
+  background: linear-gradient(90deg, rgba(126, 34, 206, 0.52), rgba(234, 88, 12, 0.45));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.72rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 0 22px rgba(253, 224, 71, 0.34);
+}
+
+.takis-fallen-btn[hidden] {
+  display: none !important;
+}
+
+.takis-fallen-btn.is-bounce {
+  animation: takisDropBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes takisDropBounce {
+  0% { transform: translateY(-22px) rotate(-8deg) scale(0.85); opacity: 0; }
+  55% { transform: translateY(4px) rotate(4deg) scale(1.04); opacity: 1; }
+  100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+}
+
+.takis-fallen-bag {
+  width: 58px;
+  flex-shrink: 0;
+  transform: rotate(-12deg);
+}
+
+.takis-fallen-cta {
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: #fef9c3;
+  text-align: left;
+  line-height: 1.25;
+}
+
+/* Open Bag & Golden Ticket Stage */
+.takis-open-stage {
+  position: relative;
+  width: 100%;
+  padding: 0.9rem 0.7rem 0.95rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(251, 191, 36, 0.25), rgba(32, 6, 46, 0.94) 68%);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), 0 0 36px rgba(234, 88, 12, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.72rem;
+  overflow: hidden;
+}
+
+.takis-open-stage[hidden] {
+  display: none !important;
+}
+
+.takis-fx-layer {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.takis-fx-item {
+  position: absolute;
+  font-size: 1.25rem;
+  opacity: 0;
+  animation: takisFxBurst 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.takis-fx-item.is-chip {
+  width: 24px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626, #ea580c, #b91c1c);
+  border: 1px solid #fde047;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.65);
+}
+
+@keyframes takisFxBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+  16% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.08) rotate(var(--rot)); }
+}
+
+.takis-ticket {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 1.05rem 0.95rem;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fffbeb 0%, #fde047 38%, #f59e0b 100%);
+  border: 2.5px dashed #78350f;
+  color: #3b1702;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(245, 158, 11, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.takis-ticket.is-pop {
+  animation: cardPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.takis-ticket-kicker {
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #78350f;
+}
+
+.takis-ticket-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.12rem, 4.6vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.34;
+  color: #290e01;
+}
+
+.takis-ticket-stamp {
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(120, 53, 15, 0.14);
+  border: 1px solid rgba(120, 53, 15, 0.45);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #7c2d12;
+}
+
+.takis-torn-wrap {
+  width: 112px;
+  position: relative;
+  z-index: 2;
+}
+
+.takis-end-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+/* =====================================================================
+   SCENE 15: Tutorial de Nahi — Maquillando a Gero
+===================================================================== */
+.scene-makeup {
+  justify-content: flex-start;
+  align-items: center;
+  padding: max(3.05rem, calc(env(safe-area-inset-top) + 2.65rem)) 0.8rem max(4.5rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(255, 165, 205, 0.34) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(253, 224, 171, 0.2) 0%, transparent 45%),
+    linear-gradient(180deg, #2d1124 0%, #1d0c19 56%, #120710 100%);
+}
+
+.mk-shell {
+  width: min(100%, 392px);
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.62rem;
+}
+
+.mk-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.mk-badge {
+  padding: 0.28rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 125, 181, 0.32), rgba(253, 224, 171, 0.24));
+  border: 1.5px solid rgba(255, 205, 228, 0.65);
+  color: #fff1f7;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.mk-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.mk-step-pill {
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 232, 242, 0.62);
+  font-size: 0.64rem;
+  font-weight: 800;
+  transition: all 0.25s ease;
+}
+
+.mk-step-pill.is-active {
+  background: rgba(255, 125, 181, 0.32);
+  border-color: #ff99c6;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 125, 181, 0.4);
+}
+
+.mk-step-pill.is-done {
+  background: rgba(253, 224, 71, 0.22);
+  border-color: #fde047;
+  color: #fef9c3;
+}
+
+/* Hollywood Vanity Mirror */
+.mk-mirror {
+  position: relative;
+  padding: 0.68rem 1.45rem;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #fce7f3 0%, #f5d0a9 50%, #f9a8d4 100%);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(255, 182, 214, 0.38);
+}
+
+.mk-bulbs {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  width: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mk-bulbs-left { left: 6px; }
+.mk-bulbs-right { right: 6px; }
+
+.mk-bulbs span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 32%, #fef08a 75%, #f59e0b 100%);
+  box-shadow: 0 0 10px rgba(255, 244, 179, 0.95);
+}
+
+.mk-face-box {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2.5px solid #fffdf7;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+  background: #23141f;
+  --blush-color: rgba(255, 105, 165, 0.58);
+  --glow-color: rgba(254, 240, 138, 0.9);
+  --gloss-color: rgba(244, 114, 182, 0.64);
+}
+
+.mk-face-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Step 1: Blush aligned to Gero's cheeks in avatar-gero.jpg */
+.mk-blush {
+  position: absolute;
+  width: 22%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--blush-color) 0%, transparent 72%);
+  filter: blur(5px);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, background 0.3s ease;
+}
+
+.mk-blush-l { left: 36%; top: 65%; }
+.mk-blush-r { left: 69%; top: 66%; }
+
+.mk-face-box.has-blush .mk-blush {
+  opacity: 1;
+}
+
+/* Step 2: Highlighter on cheekbones + nose bridge + twinkles */
+.mk-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--glow-color) 0%, transparent 72%);
+  filter: blur(3.5px);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 0.45s ease, background 0.3s ease;
+}
+
+.mk-glow-l { left: 34%; top: 60%; width: 16%; height: 6.5%; transform: translate(-50%, -50%) rotate(-12deg); }
+.mk-glow-r { left: 70%; top: 61%; width: 16%; height: 6.5%; transform: translate(-50%, -50%) rotate(12deg); }
+.mk-glow-nose { left: 52%; top: 58%; width: 5.5%; height: 14%; }
+
+.mk-face-box.has-glow .mk-glow {
+  opacity: 0.95;
+}
+
+.mk-twinkle {
+  position: absolute;
+  font-size: 0.95rem;
+  color: #fffbeb;
+  text-shadow: 0 0 10px #fde047;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mk-tw-1 { left: 26%; top: 54%; }
+.mk-tw-2 { left: 73%; top: 55%; font-size: 0.85rem; }
+
+.mk-face-box.has-glow .mk-twinkle {
+  animation: mkTwinkle 1.4s ease-in-out infinite;
+}
+
+.mk-face-box.has-glow .mk-tw-2 {
+  animation-delay: 0.6s;
+}
+
+@keyframes mkTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+/* Step 3: Lip Gloss aligned to Gero's lips in avatar-gero.jpg */
+.mk-gloss {
+  position: absolute;
+  left: 52%;
+  top: 83.5%;
+  width: 22%;
+  height: 8.5%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse at 40% 34%, rgba(255, 255, 255, 0.92) 0%, transparent 28%),
+    radial-gradient(ellipse at 65% 42%, rgba(255, 255, 255, 0.72) 0%, transparent 22%),
+    radial-gradient(ellipse at center, var(--gloss-color) 0%, transparent 74%);
+  filter: blur(1.4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, background 0.3s ease;
+}
+
+.mk-face-box.has-gloss .mk-gloss {
+  opacity: 1;
+}
+
+.mk-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.mk-sparkle {
+  position: absolute;
+  font-size: 1rem;
+  opacity: 0;
+  animation: mkFloatSparkle 0.9s ease-out forwards;
+}
+
+@keyframes mkFloatSparkle {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2); }
+}
+
+/* Gero Caption */
+.mk-caption {
+  max-width: 100%;
+  padding: 0.46rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 204, 226, 0.42);
+  color: #fff5fa;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.mk-caption.is-pop {
+  animation: cardPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Controls Card */
+.mk-controls {
+  width: 100%;
+  padding: 0.78rem 0.82rem 0.86rem;
+  border-radius: 20px;
+  background: rgba(32, 10, 26, 0.84);
+  border: 1.5px solid rgba(255, 182, 214, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.46);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.mk-controls[hidden] {
+  display: none !important;
+}
+
+.mk-step-title {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #ffe4f1;
+  letter-spacing: 0.04em;
+}
+
+.mk-step-prompt {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(255, 228, 241, 0.78);
+}
+
+.mk-options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin-top: 0.18rem;
+}
+
+.mk-swatch-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.52rem 0.9rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 200, 224, 0.52);
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff6fa;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+}
+
+.mk-swatch-btn:hover,
+.mk-swatch-btn:active {
+  background: rgba(255, 125, 181, 0.3);
+  border-color: #fda4af;
+  transform: scale(1.015);
+}
+
+.mk-swatch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+/* Score Card */
+.mk-score-card {
+  width: 100%;
+  padding: 0.95rem 0.95rem 1rem;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 125, 181, 0.32), rgba(34, 10, 28, 0.94) 70%);
+  border: 2px solid #fde047;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.54), 0 0 30px rgba(255, 125, 181, 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.42rem;
+}
+
+.mk-score-card[hidden] {
+  display: none !important;
+}
+
+.mk-score-card.is-pop {
+  animation: cardPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mk-stars {
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+}
+
+.mk-score-num {
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 9.5vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde047 50%, #ff7db5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(255, 125, 181, 0.42));
+}
+
+.mk-score-text {
+  margin: 0.12rem 0 0.25rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff6fa;
+}
+
+.mk-end-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+/* =====================================================================
    SCENE 14: Dumpling Squishy Interactive
 ===================================================================== */
 .scene-dumpling {
