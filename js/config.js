@@ -65,6 +65,9 @@ window.APP_CONFIG = {
     'Yo te amo mas gorda te lo juro'
   ],
 
+  // Texto exacto de Free Fire — Modo Dúo (Escena 13)
+  FF_BOOYAH_TEXT: 'BOOYAH! Gracias por levantarme siempre, en el juego y en la vida.',
+
   // Texto exacto final (Escena 15)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
