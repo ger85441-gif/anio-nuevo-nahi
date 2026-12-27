@@ -65,6 +65,6 @@ window.APP_CONFIG = {
     'Yo te amo mas gorda te lo juro'
   ],
 
-  // Texto exacto final (Escena 14)
+  // Texto exacto final (Escena 15)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
