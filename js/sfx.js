@@ -365,6 +365,21 @@
       playFilteredNoise(4600, 2.5, 0.09, 0.06, 0.01, 'highpass');
     },
 
+    playReviveTick(progress) {
+      const p = Math.max(0, Math.min(1, progress || 0));
+      playTone(440 + p * 480, 460 + p * 500, 0.06, 'sine', 0.075);
+    },
+
+    playBooyahFanfare() {
+      // Punchy victory bass drop
+      playTone(130, 55, 0.24, 'sawtooth', 0.11, 0);
+      playFilteredNoise(580, 0.9, 0.2, 0.11, 0, 'lowpass');
+      // Bright heroic BOOYAH! chord
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+        playTone(f, f * 1.006, 0.85, i % 2 === 0 ? 'triangle' : 'sine', 0.07, 0.12 + i * 0.055);
+      });
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
