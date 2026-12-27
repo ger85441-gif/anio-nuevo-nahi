@@ -353,6 +353,12 @@
       });
     },
 
+    playAnimeBoom() {
+      playFilteredNoise(420, 0.8, 0.22, 0.16, 0, 'lowpass');
+      playTone(170, 42, 0.2, 'sawtooth', 0.09, 0);
+      playTone(760, 260, 0.08, 'triangle', 0.06, 0.02);
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
