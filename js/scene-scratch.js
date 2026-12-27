@@ -28,6 +28,15 @@
         ? cfg.SCRATCH_PRIZES
         : ['1 Squishy', '1 Takis', '400 Robux'];
     const WINNER = cfg.SCRATCH_WINNER || '400 Robux';
+    const WHATSAPP_PHONE = cfg.WHATSAPP_PHONE || '5492475400943';
+    const VOUCHER_URL =
+      cfg.SCRATCH_VOUCHER_URL ||
+      'https://ger85441-gif.github.io/anio-nuevo-nahi/premio-400-robux.html';
+    const waMsg =
+      '¡Amor! 🎉 Raspé el Raspa y Gana 2027 y me gané 400 ROBUX 🪙💖\n' +
+      'Acá tenés mi comprobante del premio:\n' +
+      VOUCHER_URL;
+    const waHref = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(waMsg)}`;
 
     el.innerHTML = `
       <div class="sc-shell">
@@ -68,7 +77,13 @@
           <!-- Winner voucher box (pops when >= 52% scratched) -->
           <div class="sc-win-box" id="sc-win-box" hidden>
             <div class="sc-win-title">🎉 ¡TE GANASTE ${WINNER.toUpperCase()}! 🪙</div>
-            <p class="sc-win-sub">Sacale captura y cobráselos a Gero cuando quieras 💖</p>
+            <p class="sc-win-sub">¡Mandale el premio directo a Gero por WhatsApp! 💖</p>
+            <a class="sc-wa-btn" id="sc-wa-btn" href="${waHref}" target="_blank" rel="noopener noreferrer">
+              <svg class="sc-wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.1-1.52A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.03.9.91-2.95-.2-.31a8.2 8.2 0 1 1 6.79 3.68zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.17.25-.63.8-.78.96-.14.17-.29.19-.53.07a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.7c-.14-.24-.01-.37.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.13.17 1.73 2.65 4.2 3.71.59.25 1.05.4 1.4.51.59.19 1.13.16 1.55.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29z"/>
+              </svg>
+              <span>Mandar Premio a GERO</span>
+            </a>
             <div class="sc-win-actions">
               <button type="button" class="primary-btn" id="sc-next-btn">Seguir →</button>
               <button type="button" class="ghost-btn" id="sc-replay-btn">↻ Raspar otra vez</button>
@@ -87,6 +102,7 @@
     const g = canvas.getContext('2d');
     const pctHintEl = el.querySelector('#sc-pct-hint');
     const winBoxEl = el.querySelector('#sc-win-box');
+    const waBtn = el.querySelector('#sc-wa-btn');
     const nextBtn = el.querySelector('#sc-next-btn');
     const replayBtn = el.querySelector('#sc-replay-btn');
 
@@ -373,6 +389,10 @@
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerup', onUp);
     canvas.addEventListener('pointercancel', onUp);
+
+    waBtn.addEventListener('click', () => {
+      if (window.SFX) window.SFX.playTap();
+    });
 
     nextBtn.addEventListener('click', () => {
       if (window.SFX) window.SFX.playTap();
