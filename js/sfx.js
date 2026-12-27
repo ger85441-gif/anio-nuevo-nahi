@@ -380,6 +380,32 @@
       });
     },
 
+    playVendingBeep() {
+      playTone(980, 940, 0.05, 'triangle', 0.065);
+    },
+
+    playVendingError() {
+      playTone(250, 190, 0.09, 'sawtooth', 0.055, 0);
+      playTone(210, 150, 0.11, 'sawtooth', 0.055, 0.11);
+    },
+
+    playVendingDispense() {
+      playFilteredNoise(520, 1.8, 0.28, 0.06, 0);
+      playTone(170, 72, 0.14, 'sine', 0.16, 0.34);
+      playTone(140, 68, 0.1, 'sine', 0.1, 0.52);
+    },
+
+    playBagTear() {
+      playFilteredNoise(3200, 1.0, 0.16, 0.12, 0, 'bandpass');
+      playFilteredNoise(4800, 1.4, 0.14, 0.09, 0.08, 'highpass');
+    },
+
+    playMakeupSparkle() {
+      [880, 1174.66, 1396.91, 1760].forEach((f, i) => {
+        playTone(f, f * 1.02, 0.24, i % 2 === 0 ? 'sine' : 'triangle', 0.055, i * 0.055);
+      });
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
