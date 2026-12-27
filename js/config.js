@@ -58,6 +58,13 @@ window.APP_CONFIG = {
   // Texto exacto de la Tienda de Gero (Escena 11)
   SHOP_ERROR_TEXT: 'Error: esta compra no puede ser procesada. Razon: Ya sos dueña de eso.',
 
-  // Texto exacto final (Escena 13)
+  // Textos exactos de El Juicio de Bakugo (Escena 12)
+  BAKUGO_LINES: [
+    'Ese te va a llevar a las 4 de la mañana con lluvia?',
+    'Ese vive gritando',
+    'Yo te amo mas gorda te lo juro'
+  ],
+
+  // Texto exacto final (Escena 14)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
