@@ -406,6 +406,24 @@
       });
     },
 
+    playAdoptTask() {
+      [587.33, 880, 1174.66].forEach((f, i) => {
+        playTone(f, f * 1.01, 0.22, i % 2 === 0 ? 'triangle' : 'sine', 0.085, i * 0.06);
+      });
+    },
+
+    playEggCrack() {
+      playFilteredNoise(3400, 2.0, 0.08, 0.13, 0, 'bandpass');
+      playTone(620, 280, 0.07, 'triangle', 0.1, 0.01);
+    },
+
+    playLegendaryHatch() {
+      playTone(320, 1280, 0.28, 'sine', 0.08, 0);
+      [523.25, 659.25, 783.99, 1046.5, 1174.66, 1567.98].forEach((f, i) => {
+        playTone(f, f * 1.005, 0.72, i % 2 === 0 ? 'triangle' : 'sine', 0.075, 0.12 + i * 0.055);
+      });
+    },
+
     playClothSwap() {
       playFilteredNoise(1100, 0.85, 0.13, 0.085, 0, 'bandpass');
       playFilteredNoise(2200, 1.2, 0.09, 0.04, 0.04, 'bandpass');
