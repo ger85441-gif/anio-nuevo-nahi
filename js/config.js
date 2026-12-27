@@ -74,6 +74,9 @@ window.APP_CONFIG = {
   // Texto exacto de Tutorial de Nahi — Maquillando a Gero (Escena 15)
   MAKEUP_SCORE_TEXT: '1000/10 — La mejor maquilladora, aunque sin nada ya sos la más hermosa.',
 
-  // Texto exacto final (Escena 17)
+  // Texto exacto de Adopt Me — Huevo Legendario 2027 (Escena 16)
+  ADOPTME_PET_LABEL: 'MASCOTA ÚNICA: Gero (No se tradea — Dueña: Nahi)',
+
+  // Texto exacto final (Escena 18)
   FINALE_TEXT: 'feliz año nuevo gorda, te amo mucho. att: Gero'
 };
